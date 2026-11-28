@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OS / Cache additions
+.DS_Store
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Phase 2+ datasets: ignore full regenerable CSVs, keep tiny sample and raw Colab timings
+datasets/*.csv
+datasets/*/*.csv
+!datasets/sample/
+!datasets/sample/*.csv
+!experiments/results/raw/
+!experiments/results/raw/*.csv
+

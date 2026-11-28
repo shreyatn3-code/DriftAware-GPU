@@ -1,0 +1,3 @@
+# Minimal Colab runtime dependencies (CUDA runtime/nvcc already provided by Colab)
+numpy>=1.26
+pandas>=2.0

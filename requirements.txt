@@ -1,0 +1,13 @@
+# DriftAware GPU - Local & General Requirements (Python 3.10+ compatible)
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+scipy>=1.11
+pytest>=8.0
+streamlit>=1.35
+plotly>=5.20
+jupyter>=1.0
+ipykernel>=6.29
+nbformat>=5.10
+nbconvert>=7.16
+tqdm>=4.66
