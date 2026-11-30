@@ -199,3 +199,26 @@ def test_colab_notebook_structure(tmp_path: Path) -> None:
 
     full_text = "\n".join(code_cells).lower()
     assert "simulated" not in full_text or "never" in full_text
+
+
+def test_colab_notebook_no_enumerate_generate_chunks(tmp_path: Path) -> None:
+    """Ensure generated notebook never wraps generate_chunks() in enumerate()."""
+    nb_path = build_colab_notebook(out_path=tmp_path / "colab_gpu_benchmark.ipynb")
+    nb_data = json.loads(nb_path.read_text(encoding="utf-8"))
+    all_source = "\n".join("".join(c["source"]) for c in nb_data["cells"])
+    assert "enumerate(generate_chunks" not in all_source
+
+
+def test_colab_notebook_code_cells_are_valid_python(tmp_path: Path) -> None:
+    """Every generated code cell must parse (shell and magic lines are skipped)."""
+    import ast
+
+    nb_path = build_colab_notebook(out_path=tmp_path / "colab_gpu_benchmark.ipynb")
+    nb_data = json.loads(nb_path.read_text(encoding="utf-8"))
+    for idx, cell in enumerate(nb_data["cells"]):
+        if cell["cell_type"] != "code":
+            continue
+        src = "".join(cell["source"])
+        lines = ["pass" if ln.lstrip().startswith(("!", "%")) else ln for ln in src.split("\n")]
+        ast.parse("\n".join(lines), filename=f"cell_{idx}")
+

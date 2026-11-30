@@ -34,7 +34,7 @@ def build_colab_notebook(out_path: Path | None = None) -> Path:
 2. **Cell 2 — Clone Repo & Install Deps** (~20 s): Set `REPO_URL` first, then clones repo and installs `requirements-colab.txt` (`numpy`, `pandas`).
 3. **Cell 3 — Optional Google Drive Sync** (~10 s): Optional mount to back up incremental CSVs to Drive.
 4. **Cell 4 — Compile CUDA Library & Smoke Test** (~20 s): Detects GPU compute capability (`-arch=sm_XX`), compiles `libdriftaware_hist.so`, and verifies exact `np.bincount` match across all 3 arms, both dtypes (`uint8`, `int32`), and both bin counts (`256`, `4096`).
-5. **Cell 5 — Quick Verification Run** (~1–2 min): Runs 1 workload (`scheduled_dynamic`), `seed=1`, `chunk_size=2**18`, `10` chunks to verify CSV output and resume logic before the long run.
+5. **Cell 5 — Quick Verification Run** (~1–2 min): Runs 1 workload (`scheduled_dynamic`), `seed=1`, `chunk_size=2**18`, `12` chunks to verify CSV output and resume logic before the long run.
 6. **Cell 6 — Main Benchmark Run (`num_bins=256`)** (~20–40 min): 5 workloads × 2 seeds (1=tuning, 2=test) × 3 chunk sizes (`2**18, 2**20, 2**22`) × 40 chunks × 20 randomized repeats. Writes CSVs incrementally per combination with automatic resume on disconnect.
 7. **Cell 7 — Optional `num_bins=4096` Sweep** (disabled by default, ~15–25 min if enabled).
 8. **Cell 8 — Colab Host Overhead Timing** (~15 s): Times `extract_subsample_features` + `DisjointLinUCB.select_arm/update` on the Colab CPU host.
@@ -151,10 +151,10 @@ for dtype_str, num_bins in smoke_configs:
         )
     )
 
-    # Cell 5: Quick Verification Run (1 workload, 1 seed, 2**18, 10 chunks)
+    # Cell 5: Quick Verification Run (1 workload, 1 seed, 2**18, 12 chunks)
     cells.append(
         nbf.v4.new_code_cell(
-            """# Cell 5: Quick verification run (scheduled_dynamic, seed=1, n=2**18, 10 chunks)
+            """# Cell 5: Quick verification run (scheduled_dynamic, seed=1, n=2**18, 12 chunks)
 import shutil
 import time
 import numpy as np
@@ -215,15 +215,13 @@ def run_benchmark_combination(
             block_size=block_size,
             grid_size=grid_size,
         )
-        for chunk_id, chunk in enumerate(
-            generate_chunks(
-                workload=workload,
-                num_chunks=num_chunks,
-                chunk_elements=chunk_size,
-                num_bins=num_bins,
-                seed=seed,
-                dtype=dtype_str,
-            )
+        for chunk_id, chunk in generate_chunks(
+            workload=workload,
+            num_chunks=num_chunks,
+            chunk_elements=chunk_size,
+            num_bins=num_bins,
+            seed=seed,
+            dtype=dtype_str,
         ):
             feat, prev_probs = extract_subsample_features(
                 chunk=chunk,
@@ -308,7 +306,7 @@ qt, qr = run_benchmark_combination(
     workload="scheduled_dynamic",
     seed=1,
     chunk_size=2**18,
-    num_chunks=10,
+    num_chunks=12,
     num_bins=256,
     dtype_str="int32",
     warmup=3,
@@ -356,9 +354,12 @@ for size in MAIN_SIZES:
             print(f"Saved: {tp.name}, {rp.name}")
 
 # Explicit L2 cache warm vs rotating-chunk cold check (on 2**18 int32)
-cold_chunks = list(
-    generate_chunks("uniform", num_chunks=5, chunk_elements=2**18, num_bins=256, seed=99, dtype="int32")
-)
+cold_chunks = [
+    c
+    for _, c in generate_chunks(
+        "uniform", num_chunks=5, chunk_elements=2**18, num_bins=256, seed=99, dtype="int32"
+    )
+]
 with CudaHistogramRunner(so_path) as runner:
     runner.init(num_bins=256, dtype="int32", max_n=2**18, block_size=256, grid_size=256)
     warm_res = run_randomized_arm_benchmark(runner, cold_chunks[0], num_bins=256, warmup=5, repeats=10, order_seed=1)
@@ -420,8 +421,8 @@ reward_norm = RewardNormalizer(use_running_bounds=True)
 
 rows = []
 prev_probs = None
-for chunk_id, chunk in enumerate(
-    generate_chunks("scheduled_dynamic", num_chunks=40, chunk_elements=2**20, num_bins=256, seed=1, dtype="int32")
+for chunk_id, chunk in generate_chunks(
+    "scheduled_dynamic", num_chunks=40, chunk_elements=2**20, num_bins=256, seed=1, dtype="int32"
 ):
     feat, prev_probs = extract_subsample_features(chunk, num_bins=256, sample_size=2**14, rng_or_seed=chunk_id, prev_probs=prev_probs)
     t_sel0 = time.perf_counter()
