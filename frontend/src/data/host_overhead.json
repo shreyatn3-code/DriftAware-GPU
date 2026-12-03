@@ -1,0 +1,301 @@
+{
+  "per_chunk_records": [
+    {
+      "chunk_id": 0,
+      "feat_extract_ms_colab": 0.7353459998284961,
+      "select_ms_colab": 4.192669000076421,
+      "total_decision_ms_colab": 4.987175999985993,
+      "update_ms_colab": 0.059161000081076
+    },
+    {
+      "chunk_id": 1,
+      "feat_extract_ms_colab": 0.5600499998763553,
+      "select_ms_colab": 0.1760889999786741,
+      "total_decision_ms_colab": 0.8383759998196183,
+      "update_ms_colab": 0.1022369999645889
+    },
+    {
+      "chunk_id": 2,
+      "feat_extract_ms_colab": 0.5126630001086596,
+      "select_ms_colab": 0.1614989998870442,
+      "total_decision_ms_colab": 0.7293740000022808,
+      "update_ms_colab": 0.055212000006577
+    },
+    {
+      "chunk_id": 3,
+      "feat_extract_ms_colab": 0.4547460000594583,
+      "select_ms_colab": 0.1535359999706997,
+      "total_decision_ms_colab": 0.6612749998566869,
+      "update_ms_colab": 0.0529929998265288
+    },
+    {
+      "chunk_id": 4,
+      "feat_extract_ms_colab": 0.5518630000551639,
+      "select_ms_colab": 0.1990079999814042,
+      "total_decision_ms_colab": 0.8157839999967109,
+      "update_ms_colab": 0.0649129999601427
+    },
+    {
+      "chunk_id": 5,
+      "feat_extract_ms_colab": 0.6535069999245025,
+      "select_ms_colab": 0.2194650001001719,
+      "total_decision_ms_colab": 1.001342000108707,
+      "update_ms_colab": 0.1283700000840326
+    },
+    {
+      "chunk_id": 6,
+      "feat_extract_ms_colab": 0.5404999999427673,
+      "select_ms_colab": 0.2069449999453354,
+      "total_decision_ms_colab": 0.8133449998695141,
+      "update_ms_colab": 0.0658999999814113
+    },
+    {
+      "chunk_id": 7,
+      "feat_extract_ms_colab": 0.5046399999173445,
+      "select_ms_colab": 0.1759149999998044,
+      "total_decision_ms_colab": 0.7421450000038021,
+      "update_ms_colab": 0.0615900000866531
+    },
+    {
+      "chunk_id": 8,
+      "feat_extract_ms_colab": 0.5548359999920649,
+      "select_ms_colab": 0.1841359999161795,
+      "total_decision_ms_colab": 0.7990809997409087,
+      "update_ms_colab": 0.0601089998326642
+    },
+    {
+      "chunk_id": 9,
+      "feat_extract_ms_colab": 0.4753350001465151,
+      "select_ms_colab": 0.1636800000142102,
+      "total_decision_ms_colab": 0.6946330001937895,
+      "update_ms_colab": 0.0556180000330641
+    },
+    {
+      "chunk_id": 10,
+      "feat_extract_ms_colab": 0.5012149999856774,
+      "select_ms_colab": 0.1769880000210832,
+      "total_decision_ms_colab": 0.7488149999517191,
+      "update_ms_colab": 0.0706119999449583
+    },
+    {
+      "chunk_id": 11,
+      "feat_extract_ms_colab": 0.4827350001050945,
+      "select_ms_colab": 0.1851340000484924,
+      "total_decision_ms_colab": 0.7252150001022528,
+      "update_ms_colab": 0.0573459999486658
+    },
+    {
+      "chunk_id": 12,
+      "feat_extract_ms_colab": 0.50876800014521,
+      "select_ms_colab": 0.1781749999736348,
+      "total_decision_ms_colab": 0.755903000026592,
+      "update_ms_colab": 0.0689599999077472
+    },
+    {
+      "chunk_id": 13,
+      "feat_extract_ms_colab": 0.5533529999866005,
+      "select_ms_colab": 0.2042840001195145,
+      "total_decision_ms_colab": 0.8245429999078624,
+      "update_ms_colab": 0.0669059998017473
+    },
+    {
+      "chunk_id": 14,
+      "feat_extract_ms_colab": 0.4550990001916943,
+      "select_ms_colab": 0.1550750000660627,
+      "total_decision_ms_colab": 0.681889000134106,
+      "update_ms_colab": 0.0717149998763488
+    },
+    {
+      "chunk_id": 15,
+      "feat_extract_ms_colab": 0.5067970000709465,
+      "select_ms_colab": 0.1735030000418191,
+      "total_decision_ms_colab": 0.7332080001560826,
+      "update_ms_colab": 0.0529080000433168
+    },
+    {
+      "chunk_id": 16,
+      "feat_extract_ms_colab": 0.5332410000846721,
+      "select_ms_colab": 0.1667930000621709,
+      "total_decision_ms_colab": 0.7544050001797586,
+      "update_ms_colab": 0.0543710000329156
+    },
+    {
+      "chunk_id": 17,
+      "feat_extract_ms_colab": 0.5000090000066848,
+      "select_ms_colab": 0.1782009999260481,
+      "total_decision_ms_colab": 0.7363039999290777,
+      "update_ms_colab": 0.0580939999963447
+    },
+    {
+      "chunk_id": 18,
+      "feat_extract_ms_colab": 0.51758300014626,
+      "select_ms_colab": 0.1638449998608848,
+      "total_decision_ms_colab": 0.7364160001088749,
+      "update_ms_colab": 0.0549880001017299
+    },
+    {
+      "chunk_id": 19,
+      "feat_extract_ms_colab": 0.4621059999863064,
+      "select_ms_colab": 0.1595660000930365,
+      "total_decision_ms_colab": 0.6757560001915408,
+      "update_ms_colab": 0.0540840001121978
+    },
+    {
+      "chunk_id": 20,
+      "feat_extract_ms_colab": 0.5332539999471919,
+      "select_ms_colab": 0.1648129998557124,
+      "total_decision_ms_colab": 0.7609199997204996,
+      "update_ms_colab": 0.0628529999175953
+    },
+    {
+      "chunk_id": 21,
+      "feat_extract_ms_colab": 0.4933339998842712,
+      "select_ms_colab": 0.160320999839314,
+      "total_decision_ms_colab": 0.7080639995820093,
+      "update_ms_colab": 0.054408999858424
+    },
+    {
+      "chunk_id": 22,
+      "feat_extract_ms_colab": 0.4750110001623397,
+      "select_ms_colab": 0.2110330001414695,
+      "total_decision_ms_colab": 0.7753540003250237,
+      "update_ms_colab": 0.0893100000212143
+    },
+    {
+      "chunk_id": 23,
+      "feat_extract_ms_colab": 0.5373980000058509,
+      "select_ms_colab": 0.1813459998629696,
+      "total_decision_ms_colab": 0.772071999790569,
+      "update_ms_colab": 0.0533279999217484
+    },
+    {
+      "chunk_id": 24,
+      "feat_extract_ms_colab": 0.5136350000611856,
+      "select_ms_colab": 0.1662429999669257,
+      "total_decision_ms_colab": 0.7323629999973491,
+      "update_ms_colab": 0.0524849999692378
+    },
+    {
+      "chunk_id": 25,
+      "feat_extract_ms_colab": 0.4989770000065618,
+      "select_ms_colab": 0.1516820000233565,
+      "total_decision_ms_colab": 0.7037710001895903,
+      "update_ms_colab": 0.0531120001596718
+    },
+    {
+      "chunk_id": 26,
+      "feat_extract_ms_colab": 0.4457000000002153,
+      "select_ms_colab": 0.1720709999517566,
+      "total_decision_ms_colab": 0.6728280000061204,
+      "update_ms_colab": 0.0550570000541483
+    },
+    {
+      "chunk_id": 27,
+      "feat_extract_ms_colab": 0.5308760000843904,
+      "select_ms_colab": 0.1493600000230799,
+      "total_decision_ms_colab": 0.7431359999827691,
+      "update_ms_colab": 0.0628999998752988
+    },
+    {
+      "chunk_id": 28,
+      "feat_extract_ms_colab": 0.471516000061456,
+      "select_ms_colab": 0.1663399998506065,
+      "total_decision_ms_colab": 0.6913939998867136,
+      "update_ms_colab": 0.053537999974651
+    },
+    {
+      "chunk_id": 29,
+      "feat_extract_ms_colab": 0.5836949999320495,
+      "select_ms_colab": 0.2042690000507718,
+      "total_decision_ms_colab": 0.8547609998004191,
+      "update_ms_colab": 0.0667969998175976
+    },
+    {
+      "chunk_id": 30,
+      "feat_extract_ms_colab": 0.4718200000297656,
+      "select_ms_colab": 0.1531460000023798,
+      "total_decision_ms_colab": 0.6805440000334784,
+      "update_ms_colab": 0.0555780000013328
+    },
+    {
+      "chunk_id": 31,
+      "feat_extract_ms_colab": 0.4748799999561015,
+      "select_ms_colab": 0.1601080000455113,
+      "total_decision_ms_colab": 0.6916190000083589,
+      "update_ms_colab": 0.056631000006746
+    },
+    {
+      "chunk_id": 32,
+      "feat_extract_ms_colab": 0.5705460000626772,
+      "select_ms_colab": 0.1702649999515415,
+      "total_decision_ms_colab": 0.7978920000368817,
+      "update_ms_colab": 0.0570810000226629
+    },
+    {
+      "chunk_id": 33,
+      "feat_extract_ms_colab": 0.5823999999847729,
+      "select_ms_colab": 0.1873379999324242,
+      "total_decision_ms_colab": 0.8360719998563582,
+      "update_ms_colab": 0.066333999939161
+    },
+    {
+      "chunk_id": 34,
+      "feat_extract_ms_colab": 0.4897270000583376,
+      "select_ms_colab": 0.156529999912891,
+      "total_decision_ms_colab": 0.701374000072974,
+      "update_ms_colab": 0.0551170001017453
+    },
+    {
+      "chunk_id": 35,
+      "feat_extract_ms_colab": 0.6899970001086331,
+      "select_ms_colab": 0.2555219998612301,
+      "total_decision_ms_colab": 1.0338119998323236,
+      "update_ms_colab": 0.0882929998624604
+    },
+    {
+      "chunk_id": 36,
+      "feat_extract_ms_colab": 1.017166999872643,
+      "select_ms_colab": 0.29813500009368,
+      "total_decision_ms_colab": 1.4174719999573426,
+      "update_ms_colab": 0.1021699999910197
+    },
+    {
+      "chunk_id": 37,
+      "feat_extract_ms_colab": 0.7953100000577251,
+      "select_ms_colab": 0.3142230000321433,
+      "total_decision_ms_colab": 1.231584000151997,
+      "update_ms_colab": 0.1220510000621288
+    },
+    {
+      "chunk_id": 38,
+      "feat_extract_ms_colab": 1.002756000161753,
+      "select_ms_colab": 0.3777719998652173,
+      "total_decision_ms_colab": 1.515115000074729,
+      "update_ms_colab": 0.1345870000477589
+    },
+    {
+      "chunk_id": 39,
+      "feat_extract_ms_colab": 0.7209979999061034,
+      "select_ms_colab": 0.339072000087981,
+      "total_decision_ms_colab": 1.153874999999971,
+      "update_ms_colab": 0.0938050000058865
+    }
+  ],
+  "provenance": "measured_cpu",
+  "row_counts": {
+    "records": 40,
+    "steady_state_excl_chunk0": 39
+  },
+  "schema_version": "1.0.0",
+  "source_files": [
+    "experiments/results/raw/colab_host_overhead.csv"
+  ],
+  "steady_state_medians_excl_chunk0_ms": {
+    "feat_extract_ms_colab": 0.5136350000611856,
+    "provenance": "derived_metric",
+    "select_ms_colab": 0.1759149999998044,
+    "total_decision_ms_colab": 0.7488149999517191,
+    "update_ms_colab": 0.0601089998326642
+  },
+  "units": "ms"
+}

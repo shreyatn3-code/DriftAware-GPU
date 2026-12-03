@@ -1,0 +1,121 @@
+# FIRST RUN LOG (preserved without modification below).
+# NOTE: After this first run, the rule-based candidate grid (fit_rule_based_on_seed1) and
+# per-num_bins JSD thresholds (calibrate_jsd_thresholds_by_bins_from_seed1) were changed.
+# That change was triggered after seeing seed-2 output from this first run.
+
+Command exited with code 0.
+
+Command output:
+=== SEED 1 TUNING PARAMETERS & SEED 2 DRIFT DELAY (delay=0 is by construction) ===
+                setting  tuned_on_seed  evaluated_on_seed  jsd_threshold  sample_once_k  rule_bins_cutoff  rule_coll_cutoff  rule_high_bins_low_coll_arm  rule_default_arm  linucb_alpha  alpha_boost_factor  alpha_boost_chunks  decay_gamma  decay_cooldown_chunks sched_delays_by_construction  sched_false_positives
+       bins_256_at_2p20              1                  2       0.098859              3               256          0.018740                            1                 1           0.5                 1.5                   5          0.5                     15                    [0, 0, 0]                      0
+     bins_12288_at_2p20              1                  2       0.422969              3             12288          0.002850                            1                 1           0.5                 1.5                   5          0.5                     15                    [0, 0, 0]                      0
+pooled_all_bins_at_2p20              1                  2       0.264103              3               256          0.003575                            1                 1           0.5                 1.5                   5          0.7                     15                 [-1, -1, -1]                      0
+
+=== STEP F2: REPLAY RESULTS (Tuned on seed=1 ONLY; Evaluated on seed=2 ONLY) ===
+                setting    timing_mode         eval_scope              controller  cum_time_ms_mean  regret_vs_oracle_ms_mean  regret_vs_best_fixed_ms_mean  accuracy_pct_mean  beats_best_fixed
+       bins_256_at_2p20 repeat_sampled        kernel_only                static_0        148.395680                139.533139                    139.533139           0.000000             False
+       bins_256_at_2p20 repeat_sampled        kernel_only                static_1          8.862541                  0.000000                      0.000000         100.000000             False
+       bins_256_at_2p20 repeat_sampled        kernel_only                static_2         12.710598                  3.848058                      3.848058           0.000000             False
+       bins_256_at_2p20 repeat_sampled        kernel_only             sample_once          9.458195                  0.595654                      0.595654          99.000000             False
+       bins_256_at_2p20 repeat_sampled        kernel_only              rule_based          8.862541                  0.000000                      0.000000         100.000000             False
+       bins_256_at_2p20 repeat_sampled        kernel_only    driftaware_full_curr         14.366196                  5.503655                      5.503655          69.466667             False
+       bins_256_at_2p20 repeat_sampled        kernel_only  driftaware_full_lagged         14.616160                  5.753619                      5.753619          68.833333             False
+       bins_256_at_2p20 repeat_sampled        kernel_only driftaware_no_hook_curr         14.545175                  5.682635                      5.682635          65.116667             False
+       bins_256_at_2p20 repeat_sampled        kernel_only     driftaware_amort_N5         27.235485                 18.372944                     18.372944          47.666667             False
+       bins_256_at_2p20 repeat_sampled        kernel_only    driftaware_amort_N10         36.279346                 27.416805                     27.416805          44.000000             False
+       bins_256_at_2p20 repeat_sampled        kernel_only        oracle_hindsight          8.862541                  0.000000                      0.000000         100.000000             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu                static_0        349.137856                140.638560                    140.578307           0.000000             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu                static_1        208.559548                  0.060253                      0.000000         100.000000             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu                static_2        211.975542                  3.476246                      3.415994           0.000000             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu             sample_once        209.153475                  0.654179                      0.593926          99.000000             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu              rule_based        311.286549                102.787253                    102.727000         100.000000             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu    driftaware_full_curr        363.929999                155.430703                    155.370451          54.333333             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu  driftaware_full_lagged        364.103804                155.604509                    155.544256          62.233333             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu driftaware_no_hook_curr        363.999338                155.500042                    155.439789          53.016667             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu     driftaware_amort_N5        257.245192                 48.745897                     48.685644          46.666667             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu    driftaware_amort_N10        251.523948                 43.024652                     42.964399          43.166667             False
+       bins_256_at_2p20 repeat_sampled e2e_with_colab_cpu        oracle_hindsight        208.559548                  0.060253                      0.000000         100.000000             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only                static_0         95.046477                 60.896102                     57.137133          25.000000             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only                static_1         37.909344                  3.758970                      0.000000          72.900000             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only                static_2         41.467616                  7.317241                      3.558272           2.100000             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only             sample_once         95.207923                 61.057549                     57.298579          24.000000             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only              rule_based         37.909344                  3.758970                      0.000000          72.900000             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only    driftaware_full_curr         41.099787                  6.949412                      3.190443          62.133333             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only  driftaware_full_lagged         40.927096                  6.776721                      3.017751          69.533333             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only driftaware_no_hook_curr         43.164450                  9.014076                      5.255106          59.016667             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only     driftaware_amort_N5         43.930701                  9.780326                      6.021357          48.550000             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only    driftaware_amort_N10         45.643489                 11.493115                      7.734145          45.766667             False
+     bins_12288_at_2p20 repeat_sampled        kernel_only        oracle_hindsight         34.150374                  0.000000                     -3.758970         100.000000              True
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu                static_0        299.333581                 61.689539                     57.969277          25.000000             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu                static_1        241.364304                  3.720262                      0.000000          72.900000             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu                static_2        244.551952                  6.907910                      3.187648           2.100000             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu             sample_once        299.486579                 61.842537                     58.122275          24.000000             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu              rule_based        344.091304                106.447262                    102.727000          72.900000             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu    driftaware_full_curr        393.929710                156.285669                    152.565406          61.866667             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu  driftaware_full_lagged        392.952603                155.308561                    151.588299          73.083333             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu driftaware_no_hook_curr        396.047375                158.403334                    154.683071          59.016667             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu     driftaware_amort_N5        276.559606                 38.915565                     35.195302          47.716667             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu    driftaware_amort_N10        263.884301                 26.240259                     22.519997          45.566667             False
+     bins_12288_at_2p20 repeat_sampled e2e_with_colab_cpu        oracle_hindsight        237.761680                  0.117638                     -3.602624         100.000000              True
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only                static_0        441.068128                367.782912                    364.088653           6.250000             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only                static_1         76.979475                  3.694259                      0.000000          93.200000             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only                static_2         96.519142                 23.233926                     19.539667           0.550000             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only             sample_once         77.575130                  4.289914                      0.595654          92.950000             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only              rule_based         76.979475                  3.694259                      0.000000          93.200000             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only    driftaware_full_curr         86.904562                 13.619346                      9.925087          75.941667             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only  driftaware_full_lagged         88.729848                 15.444631                     11.750372          75.379167             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only driftaware_no_hook_curr         85.587927                 12.302711                      8.608452          72.162500             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only     driftaware_amort_N5        103.103088                 29.817872                     26.123613          63.616667             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only    driftaware_amort_N10        116.666750                 43.381534                     39.687275          61.258333             False
+pooled_all_bins_at_2p20 repeat_sampled        kernel_only        oracle_hindsight         73.285216                  0.000000                     -3.694259         100.000000              True
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu                static_0       1251.549856                371.863923                    368.094525           6.250000             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu                static_1        883.455331                  3.769398                      0.000000          93.200000             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu                static_2        901.452550                 21.766617                     17.997219           0.550000             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu             sample_once        884.049258                  4.363325                      0.593926          92.950000             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu              rule_based       1294.363331                414.677398                    410.908000          93.200000             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu    driftaware_full_curr       1492.204360                612.518427                    608.749029          66.758333             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu  driftaware_full_lagged       1493.618606                613.932673                    610.163275          68.512500             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu driftaware_no_hook_curr       1493.169190                613.483257                    609.713859          58.500000             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu     driftaware_amort_N5       1029.388106                149.702173                    145.932774          55.462500             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu    driftaware_amort_N10        982.069252                102.383319                     98.613921          55.054167             False
+pooled_all_bins_at_2p20 repeat_sampled e2e_with_colab_cpu        oracle_hindsight        879.907338                  0.221405                     -3.547994         100.000000              True
+
+=== STEP F3: ABLATIONS ON SEED 2 (repeat_sampled) ===
+                setting         eval_scope       ablation  cum_time_ms_mean  regret_vs_oracle_ms_mean  regret_vs_best_fixed_ms_mean  accuracy_pct_mean
+       bins_256_at_2p20        kernel_only           full         14.366196                  5.503655                      5.503655          69.466667
+       bins_256_at_2p20        kernel_only no_alpha_boost         14.557507                  5.694966                      5.694966          64.333333
+       bins_256_at_2p20        kernel_only       no_decay         14.388550                  5.526010                      5.526010          68.916667
+       bins_256_at_2p20        kernel_only  no_drift_hook         14.545175                  5.682635                      5.682635          65.116667
+       bins_256_at_2p20        kernel_only     rule_based          8.862541                  0.000000                      0.000000         100.000000
+       bins_256_at_2p20        kernel_only    sample_once          9.458195                  0.595654                      0.595654          99.000000
+       bins_256_at_2p20 e2e_with_colab_cpu           full        363.929999                155.430703                    155.370451          54.333333
+       bins_256_at_2p20 e2e_with_colab_cpu no_alpha_boost        363.969220                155.469925                    155.409672          53.233333
+       bins_256_at_2p20 e2e_with_colab_cpu       no_decay        363.948792                155.449496                    155.389244          53.883333
+       bins_256_at_2p20 e2e_with_colab_cpu  no_drift_hook        363.999338                155.500042                    155.439789          53.016667
+       bins_256_at_2p20 e2e_with_colab_cpu     rule_based        311.286549                102.787253                    102.727000         100.000000
+       bins_256_at_2p20 e2e_with_colab_cpu    sample_once        209.153475                  0.654179                      0.593926          99.000000
+     bins_12288_at_2p20        kernel_only           full         41.099787                  6.949412                      3.190443          62.133333
+     bins_12288_at_2p20        kernel_only no_alpha_boost         40.612878                  6.462503                      2.703534          68.866667
+     bins_12288_at_2p20        kernel_only       no_decay         42.843473                  8.693099                      4.934129          61.016667
+     bins_12288_at_2p20        kernel_only  no_drift_hook         43.164450                  9.014076                      5.255106          59.016667
+     bins_12288_at_2p20        kernel_only     rule_based         37.909344                  3.758970                      0.000000          72.900000
+     bins_12288_at_2p20        kernel_only    sample_once         95.207923                 61.057549                     57.298579          24.000000
+     bins_12288_at_2p20 e2e_with_colab_cpu           full        393.929710                156.285669                    152.565406          61.866667
+     bins_12288_at_2p20 e2e_with_colab_cpu no_alpha_boost        393.725590                156.081548                    152.361286          62.283333
+     bins_12288_at_2p20 e2e_with_colab_cpu       no_decay        395.904807                158.260766                    154.540503          60.166667
+     bins_12288_at_2p20 e2e_with_colab_cpu  no_drift_hook        396.047375                158.403334                    154.683071          59.016667
+     bins_12288_at_2p20 e2e_with_colab_cpu     rule_based        344.091304                106.447262                    102.727000          72.900000
+     bins_12288_at_2p20 e2e_with_colab_cpu    sample_once        299.486579                 61.842537                     58.122275          24.000000
+pooled_all_bins_at_2p20        kernel_only           full         86.904562                 13.619346                      9.925087          75.941667
+pooled_all_bins_at_2p20        kernel_only no_alpha_boost         85.011167                 11.725951                      8.031692          76.008333
+pooled_all_bins_at_2p20        kernel_only       no_decay         84.714865                 11.429649                      7.735390          76.558333
+pooled_all_bins_at_2p20        kernel_only  no_drift_hook         85.587927                 12.302711                      8.608452          72.162500
+pooled_all_bins_at_2p20        kernel_only     rule_based         76.979475                  3.694259                      0.000000          93.200000
+pooled_all_bins_at_2p20        kernel_only    sample_once         77.575130                  4.289914                      0.595654          92.950000
+pooled_all_bins_at_2p20 e2e_with_colab_cpu           full       1492.204360                612.518427                    608.749029          66.758333
+pooled_all_bins_at_2p20 e2e_with_colab_cpu no_alpha_boost       1492.832113                613.146180                    609.376782          61.945833
+pooled_all_bins_at_2p20 e2e_with_colab_cpu       no_decay       1492.271930                612.585997                    608.816599          62.929167
+pooled_all_bins_at_2p20 e2e_with_colab_cpu  no_drift_hook       1493.169190                613.483257                    609.713859          58.500000
+pooled_all_bins_at_2p20 e2e_with_colab_cpu     rule_based       1294.363331                414.677398                    410.908000          93.200000
+pooled_all_bins_at_2p20 e2e_with_colab_cpu    sample_once        884.049258                  4.363325                      0.593926          92.950000

@@ -24,30 +24,41 @@ NON_BIAS_FEATURES: Tuple[str, ...] = (
 
 def build_raw_context(
     features: Union[Mapping[str, float], Sequence[float], np.ndarray],
+    expected_dim: int = CONTEXT_DIM,
 ) -> np.ndarray:
-    """Construct raw 5D context vector ``[1.0, collision_prob, normalized_entropy, max_bin_share, jsd_prev]``."""
+    """Construct raw context vector of length ``expected_dim`` with bias ``1.0`` at index 0."""
     if isinstance(features, Mapping):
-        vec = np.array(
-            [
-                1.0,
-                float(features["collision_prob"]),
-                float(features["normalized_entropy"]),
-                float(features["max_bin_share"]),
-                float(features["jsd_prev"]),
-            ],
-            dtype=np.float64,
-        )
+        ent = float(features.get("normalized_entropy", features.get("norm_entropy", 0.0)))
+        base = [
+            1.0,
+            float(features["collision_prob"]),
+            ent,
+            float(features["max_bin_share"]),
+            float(features["jsd_prev"]),
+        ]
+        if expected_dim == 6:
+            if "log2_num_bins" in features:
+                base.append(float(features["log2_num_bins"]))
+            elif "num_bins" in features:
+                base.append(float(np.log2(float(features["num_bins"]))))
+            else:
+                raise ValueError("6D mapping context requires 'log2_num_bins' or 'num_bins'.")
+        vec = np.array(base, dtype=np.float64)
+        if vec.shape != (expected_dim,):
+            raise ValueError(
+                f"Expected {expected_dim} context elements from mapping, got {vec.shape}."
+            )
         return vec
 
     arr = np.asarray(features, dtype=np.float64)
-    if arr.shape == (CONTEXT_DIM - 1,):
+    if arr.shape == (expected_dim - 1,):
         return np.concatenate(([1.0], arr))
-    if arr.shape == (CONTEXT_DIM,):
+    if arr.shape == (expected_dim,):
         out = arr.copy()
         out[0] = 1.0
         return out
     raise ValueError(
-        f"Expected 4 or 5 context elements, got shape {arr.shape}."
+        f"Expected {expected_dim - 1} or {expected_dim} context elements, got shape {arr.shape}."
     )
 
 
@@ -351,7 +362,7 @@ class DisjointLinUCB:
     def _prepare_context(
         self, context: Union[Mapping[str, float], Sequence[float], np.ndarray]
     ) -> Tuple[np.ndarray, np.ndarray]:
-        raw_x = build_raw_context(context)
+        raw_x = build_raw_context(context, expected_dim=self.context_dim)
         if raw_x.shape != (self.context_dim,):
             raise ValueError(
                 f"Expected raw context of shape ({self.context_dim},), got {raw_x.shape}."

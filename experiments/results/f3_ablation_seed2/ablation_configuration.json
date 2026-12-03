@@ -1,0 +1,72 @@
+{
+  "seed": 2,
+  "tuned_on_seed": 1,
+  "tuning_params_source": "C:\\Users\\Windows\\OneDrive\\Pictures\\Documents\\7th_Sem\\PAGP\\DriftAware-GPU\\experiments\\results\\processed\\replay_seed1_tuning_params.csv",
+  "overhead_source": "C:\\Users\\Windows\\OneDrive\\Pictures\\Documents\\7th_Sem\\PAGP\\DriftAware-GPU\\experiments\\results\\raw\\colab_host_overhead.csv",
+  "overhead_medians_excl_chunk0_ms": {
+    "feat_extract_ms_colab": 0.5136350000611856,
+    "select_ms_colab": 0.17591499999980442,
+    "update_ms_colab": 0.06010899983266427,
+    "total_decision_ms_colab": 0.7488149999517191
+  },
+  "settings": {
+    "bins_256_at_2p20": [
+      256
+    ],
+    "bins_12288_at_2p20": [
+      12288
+    ],
+    "pooled_all_bins_at_2p20": [
+      256,
+      4096,
+      8192,
+      12288
+    ]
+  },
+  "replay_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tie_break_orders": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      1,
+      0
+    ]
+  ],
+  "variants": {
+    "full_driftaware": "DisjointLinUCB(6D) + JSD drift boost/decay + online RewardNormalizer/bandit.update",
+    "no_jsd": "DisjointLinUCB(6D) + online bandit.update, with JSD drift triggers/hooks disabled",
+    "no_linucb": "Seed-1 fitted rule_based selector (no LinUCB, no JSD hooks, no online update)",
+    "no_runtime_feedback": "DisjointLinUCB.select_arm + JSD hooks, with online bandit.update disabled (collapses to tie_break_order[0])"
+  },
+  "elapsed_sec": 39.851
+}

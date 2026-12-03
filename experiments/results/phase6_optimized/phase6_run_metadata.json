@@ -1,0 +1,17 @@
+{
+  "python_version": "3.14.4",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "test_seeds": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "chunks_per_stream_cpu_bench": 20,
+  "live_gpu_status": {
+    "live_gpu_executed": false,
+    "reason": "nvidia-smi or nvcc unavailable in current environment; Tesla T4 validation pending on Colab."
+  }
+}

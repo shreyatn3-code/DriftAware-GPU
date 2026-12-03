@@ -1,0 +1,899 @@
+{
+  "bundles": [
+    "raw_timings_summary.json",
+    "host_overhead.json",
+    "replay_results.json",
+    "f3_ablations.json",
+    "histograms_phase2.json",
+    "reconstructed_timelines.json"
+  ],
+  "experiments_metadata": {
+    "all_raw_histograms_correct": true,
+    "arms": {
+      "0": "global_atomic",
+      "1": "shared_histogram",
+      "2": "privatized_histogram"
+    },
+    "n_elements": [
+      262144,
+      1048576,
+      4194304
+    ],
+    "num_bins": [
+      256,
+      4096,
+      8192,
+      12288
+    ],
+    "seeds": [
+      1,
+      2
+    ],
+    "workloads": [
+      "extreme_skew",
+      "moderate_skew",
+      "rotating_dynamic",
+      "scheduled_dynamic",
+      "uniform"
+    ]
+  },
+  "exported_at_utc": "2026-12-01T06:31:24.307073+00:00",
+  "hardware_metadata": {
+    "block_size": 256,
+    "cuda_version": 13.0,
+    "driver": "580.82.07",
+    "dtype": "int32",
+    "gpu_name": "Tesla T4",
+    "host_cpu_note": "Google Colab Intel Xeon 2.00 GHz"
+  },
+  "project": "DriftAware GPU",
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_1048576_12288_seed1.csv",
+      "rows": 120,
+      "sha256": "8b8febc29ee76cacf8080f7482ae1ce7b8e25ca36653d685e5ed7c1bd8eabeab"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_1048576_12288_seed2.csv",
+      "rows": 120,
+      "sha256": "b8cb4e1b0f1178cb483585e8575ecdda3f58d2050f062359ca46092129848307"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_1048576_256_seed1.csv",
+      "rows": 120,
+      "sha256": "4008b2a969d21ffae21f9722451fb74875138ac4bcffb6728415050f9bbaa4e3"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_1048576_256_seed2.csv",
+      "rows": 120,
+      "sha256": "7139cec4f14929ae4ebe45408162e7234266aa25be19d11598aaf73f16532375"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_1048576_4096_seed1.csv",
+      "rows": 120,
+      "sha256": "c26b5c7b1fb7cc0485c17222f1982924225b1402ccba0774322247368c28cd47"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_1048576_4096_seed2.csv",
+      "rows": 120,
+      "sha256": "5280022fd049230428b0a6aae04feaacfc121d175520a1f31cd8b008a156692a"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_1048576_8192_seed1.csv",
+      "rows": 120,
+      "sha256": "0f40e265598e3de831bf9d8bf2f4d43406ec6d3a3d73d6b3a37c501defb01cd8"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_1048576_8192_seed2.csv",
+      "rows": 120,
+      "sha256": "1de00b6221307d769518a9e4ca3596ac05ed627ba2b962c587997eec845b514c"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_262144_256_seed1.csv",
+      "rows": 120,
+      "sha256": "36f3290893ce82ba8f7c61508ae64380bef38ac587451cb5d8638f278a7df620"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_262144_256_seed2.csv",
+      "rows": 120,
+      "sha256": "08039fa15af728e8562f822df71d137c72e18475e11674adb8436fcade98199f"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_4194304_256_seed1.csv",
+      "rows": 120,
+      "sha256": "050b350d8607d72cf9665c7625908f32c29ce94d4d8b207d58a2eef1a604f993"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_extreme_skew_4194304_256_seed2.csv",
+      "rows": 120,
+      "sha256": "b84fb9da80c107485073ba6cb5525a0c3a3320aa5c186c92f84c99f1a2b59bc9"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_1048576_12288_seed1.csv",
+      "rows": 120,
+      "sha256": "64e516982056750be26d271fe65e584c0a6d1f7974512b7477eea896091b7c99"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_1048576_12288_seed2.csv",
+      "rows": 120,
+      "sha256": "f89232dd0c6f47c6036db000e07c11ac0d68af2dffa4a286a9cbc9178fc3d18b"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_1048576_256_seed1.csv",
+      "rows": 120,
+      "sha256": "0e0c3e638fbd2e79e11da5fe74d89e69538101126831285b56a1225cc8820392"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_1048576_256_seed2.csv",
+      "rows": 120,
+      "sha256": "9401670cd3ddcc5240671db91116afbb6f0bd88b4b77d323e12588441a5d631e"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_1048576_4096_seed1.csv",
+      "rows": 120,
+      "sha256": "d96f2fb40194c6542ceab20357f8b9fa22588b1ec4bc1b96ecea9b8dde02edea"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_1048576_4096_seed2.csv",
+      "rows": 120,
+      "sha256": "2f3e3e40970a10ccecfac3490e1baece88ed15bb59a7596b4e30c7c9c93ba954"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_1048576_8192_seed1.csv",
+      "rows": 120,
+      "sha256": "d8428103e993d592f79707544e6527850cce397ca9d9075aa2f9b3500a3263b9"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_1048576_8192_seed2.csv",
+      "rows": 120,
+      "sha256": "79c39c087c0eec414ae4b34f89c9e9ed22dcce77eba3b77ede8e9c3656341804"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_262144_256_seed1.csv",
+      "rows": 120,
+      "sha256": "73eb7fa0cf0edebb0a0a24fd8942d35597e571c61874cf1344e09c3667a12559"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_262144_256_seed2.csv",
+      "rows": 120,
+      "sha256": "f7dee5ff312401fa9d84dbc666f33d7c636ea965213ac63d3bbd83729db80a70"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_4194304_256_seed1.csv",
+      "rows": 120,
+      "sha256": "b245b714f970fb1419fff60b3034403c95e4c4dfb390fe8805496be76c90d9c2"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_moderate_skew_4194304_256_seed2.csv",
+      "rows": 120,
+      "sha256": "0a5843a0c85eb3abf08b47bc5f1443a64ac5cf683061df0455248391b5d4b648"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_1048576_12288_seed1.csv",
+      "rows": 120,
+      "sha256": "acaa628dadc1e63b429b224a63efa6f728c1e373ac5f09b65195b4de9174791b"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_1048576_12288_seed2.csv",
+      "rows": 120,
+      "sha256": "88e67130c47e9068aa12b655a46f2aa080ab3c6d6b6ee1557b8f002500bc1697"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_1048576_256_seed1.csv",
+      "rows": 120,
+      "sha256": "66c23b45a66a2b38ff84cf2ff097458c5a4e33523c5c1ab283e8839b9974543b"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_1048576_256_seed2.csv",
+      "rows": 120,
+      "sha256": "73ccc13ec3682b36e5afee3c6afa1dc5656b0bcb2abedd0b20aab7cdd6368861"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_1048576_4096_seed1.csv",
+      "rows": 120,
+      "sha256": "ac8a2d8b1323e99140ab4239b6a61627e1a76b52f6a6962e6c0bb21f16adb634"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_1048576_4096_seed2.csv",
+      "rows": 120,
+      "sha256": "7d7c05e66728447e6de06b0d7485b87d6266f23a00d136bddc06cc78c7af5314"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_1048576_8192_seed1.csv",
+      "rows": 120,
+      "sha256": "8ab52aa9ca65fae9eb9dc1b47ba142ff9cc2c21d7344d92a3a65290a259f422b"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_1048576_8192_seed2.csv",
+      "rows": 120,
+      "sha256": "8b01a9ecbe130ba82528f5261d6761219cc097c76ef00b13ed79373d2872eb8c"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_262144_256_seed1.csv",
+      "rows": 120,
+      "sha256": "a001a91614869235846dd1544b6e8f07423b3c97fbd76b4de660eebf2485a476"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_262144_256_seed2.csv",
+      "rows": 120,
+      "sha256": "1c0b7d674b4713b2bd231898b99268a8e774dec8f0cdd0f85f12303c57fb7018"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_4194304_256_seed1.csv",
+      "rows": 120,
+      "sha256": "db8685ff69e208e2ccb77097c636bf5cdac4f939457c6257b99f3743cf967419"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_rotating_dynamic_4194304_256_seed2.csv",
+      "rows": 120,
+      "sha256": "a751454731553f3d36d7e92862030b01a8b9b6945acc7ffd39515e28f8163a10"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_1048576_12288_seed1.csv",
+      "rows": 120,
+      "sha256": "9c78a4a89f0aa07818be341bcfbc8f30b33e68fc71a20c6930c5d55d1b6d6928"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_1048576_12288_seed2.csv",
+      "rows": 120,
+      "sha256": "e70b1d16d9c5db1f2ddf9d4b227767e97466e66baa4ccad8701da8796bb05e8e"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_1048576_256_seed1.csv",
+      "rows": 120,
+      "sha256": "f94f4f749620e71b17c37957e971c108de7b5d6018ff4a8a480c4cb320dc2696"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_1048576_256_seed2.csv",
+      "rows": 120,
+      "sha256": "08258ae93c92b15c68c4f2f1df0bc794d7f15056437908c92e4aa511a6939b0f"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_1048576_4096_seed1.csv",
+      "rows": 120,
+      "sha256": "3b0001e8551ce21a182ee8bc3613d51c1b9fae4cbe763fd0e5737f07929e4753"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_1048576_4096_seed2.csv",
+      "rows": 120,
+      "sha256": "b70c59b55b110de614cd9fbf1ca263daafdd50fdfd01fac5b964fb36f8ff03de"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_1048576_8192_seed1.csv",
+      "rows": 120,
+      "sha256": "a118100e8334ce425c8d30178b1e605fdbb3a713cb35a80f8e89a743c84aac29"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_1048576_8192_seed2.csv",
+      "rows": 120,
+      "sha256": "55310cac3ea851dbd0e9a07c1a32fd1914942d53af2a2bec877a2f72c531fb8d"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_262144_256_seed1.csv",
+      "rows": 120,
+      "sha256": "6acc356f6dd9bc04f0f0c5c86120bc6571e9bdb609aca1bde24fd5a549502801"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_262144_256_seed2.csv",
+      "rows": 120,
+      "sha256": "8524efa947112b941c153ad465be32019ca1ab4562a2838b8c08da30d900ac5b"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_4194304_256_seed1.csv",
+      "rows": 120,
+      "sha256": "634916569a95ee188fdcf005aa65186be7c1b3a876cf116e988825934d3bee2a"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_scheduled_dynamic_4194304_256_seed2.csv",
+      "rows": 120,
+      "sha256": "eeb104429315a660dca38c2dbae5ff23490e1aac1e0f49f00071b577648863e6"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_1048576_12288_seed1.csv",
+      "rows": 120,
+      "sha256": "11f4dad37b45f206097fedb46e4ed6e8979d56cc323db24812a65f1754208f5d"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_1048576_12288_seed2.csv",
+      "rows": 120,
+      "sha256": "7ef4d43344ffe6bb72fb1f7d6430f0b2f7694a3887161d9dfb29012c8077df5f"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_1048576_256_seed1.csv",
+      "rows": 120,
+      "sha256": "0a0d1b59b089a4b15091dc9e40b2dd54b88ad43d75fc58ae8c5b90063043696d"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_1048576_256_seed2.csv",
+      "rows": 120,
+      "sha256": "2a184eb081172f49e234af1079714ebeb70ab6d228c4fe30a02386aa8034cc91"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_1048576_4096_seed1.csv",
+      "rows": 120,
+      "sha256": "2952bd5cb55f696bdc08f495321743c2a56a4eef5e30416de66a62e96dbd0ddb"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_1048576_4096_seed2.csv",
+      "rows": 120,
+      "sha256": "280dcdcd4f9044a89ad4edffeda535625457c7024d07eee2ff0e768e27074cf7"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_1048576_8192_seed1.csv",
+      "rows": 120,
+      "sha256": "62030eb414f4e6340ac9abd67da3e72e6129bbadb429672932347d329ce2ade5"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_1048576_8192_seed2.csv",
+      "rows": 120,
+      "sha256": "97ffb151dafe54de3da4d115d2601c3f1fe87c33918b40efaeadc7f059d74289"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_262144_256_seed1.csv",
+      "rows": 120,
+      "sha256": "6e93dac9c6faa0a3f13c3367a81991a1eae3fa40d81051bea63e2b2222d5afcb"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_262144_256_seed2.csv",
+      "rows": 120,
+      "sha256": "664c78f08fec30aed9dc556b58dc34b918d244e8e96d825d6786bc6c65e16263"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_4194304_256_seed1.csv",
+      "rows": 120,
+      "sha256": "27cffac5607bd7701a34dcf5ee1eecb70f9f3136d4211af26d051a668f4cecd8"
+    },
+    {
+      "group": "raw_gpu_timings",
+      "path": "experiments/results/raw/gpu_timings_uniform_4194304_256_seed2.csv",
+      "rows": 120,
+      "sha256": "325683885be19c05609be8308fbdd5852e9e8a6070da08ab2d32648de7a86c1b"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_1048576_12288_seed1.csv",
+      "rows": 2400,
+      "sha256": "a013541df18cec0e72b9ffce6d08358d4fdb44c53fa043ecb41cb6a9d99aa131"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_1048576_12288_seed2.csv",
+      "rows": 2400,
+      "sha256": "dea101ecf86902720127d641d6fcabe1dfb38aacbb156a935c08186383d163cd"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_1048576_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "4623e7dc54b1d2667ccf9fc031af922f48b212f0459cec79693a7b75744d7412"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_1048576_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "2cef789711e75785003d74cae2a68235f9d4df40e27102f2c3ae8b511e87e6eb"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_1048576_4096_seed1.csv",
+      "rows": 2400,
+      "sha256": "046c16146ec562e6e263e817aac1b314fd6730f17ec0a0e5b4dc1e8b49e86811"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_1048576_4096_seed2.csv",
+      "rows": 2400,
+      "sha256": "04574cf9f939a81ea2bbabea536b604e4640ee105cdf85d01fff85a1e613e52b"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_1048576_8192_seed1.csv",
+      "rows": 2400,
+      "sha256": "0f0ff7c28cb341be26be8645ce7307c379b591acc9c05cecb6c7e384507f6ac8"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_1048576_8192_seed2.csv",
+      "rows": 2400,
+      "sha256": "12618cbd90ad98a011b7fe37af32fe96ae7a8c3482c88b077ad661511c2a170b"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_262144_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "ba4001c604da6a9110582935bc9a68c7aa3838710b0ffa272e0dbd2bb62274ae"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_262144_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "789c9ccecadc6975f102fb4cdcdfa20080a47b34ec8f188ab36e62397c5ebb06"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_4194304_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "89e6e5b02f39e874a491e1a39cce2e615d95c2f0d4a277e1ba4499e11fe0e846"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_extreme_skew_4194304_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "7911971c3a003a0f78c5d7e78bc6e260b9b71d1a1ef0d5c49e45ce6e79efcb37"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_1048576_12288_seed1.csv",
+      "rows": 2400,
+      "sha256": "5922ea639ee9ddbaea4168b9e2193ef22f816f7e82c22ceb1b9619e87c5b4d1a"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_1048576_12288_seed2.csv",
+      "rows": 2400,
+      "sha256": "787f5d933b50344b38f465b5ca3e629050f2cae9eac31b9ae1101c01c9748e8d"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_1048576_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "a39819f02a549a067a1c50ffff353fdef72cfb250c0e2ddde06815dda99776c5"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_1048576_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "0c2e5064f9cacbd7a01a84074b2929087578be057f4e54ab4032d36ff3ee4c04"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_1048576_4096_seed1.csv",
+      "rows": 2400,
+      "sha256": "29709fe11a7336a375013197ebc01693d8540eb1e6bddf421655e18930bc2050"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_1048576_4096_seed2.csv",
+      "rows": 2400,
+      "sha256": "8e5a213af90c197646c1a92ada0ae519aa4ee7dbe65e7434dcda7e1c91832b83"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_1048576_8192_seed1.csv",
+      "rows": 2400,
+      "sha256": "06bc0db6b54ce176e51bfc8e7322149784e3027659650015ae3abfba7b96cfd6"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_1048576_8192_seed2.csv",
+      "rows": 2400,
+      "sha256": "57599d94f0b4794cdca876a9b51538affe1aa72add813a6f9ca07548c8671071"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_262144_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "c8881560903ea9fc805cf7fbca001e02fbe6a9deca4667517336ffe96ee47cc3"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_262144_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "28403858dbbe17ac235e62162b4221ce8ac5c9cf412000a3b836e15e0ebe17f4"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_4194304_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "47feee37befbbf84e1531631415fefff1ee9ec4ac5579645804c3a6a64f8a38e"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_moderate_skew_4194304_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "da2d992b7371e5ce9db0b0c1251439d8bc01ca280c91fbb7f1e2060ee8cc4db9"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_1048576_12288_seed1.csv",
+      "rows": 2400,
+      "sha256": "3654d206b1a16d0aab0b3f17754012b5ff49f07381f8421c541bf94d0a63ec85"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_1048576_12288_seed2.csv",
+      "rows": 2400,
+      "sha256": "5b59bb856d7091bed8e51e704a8a1a24092dd566a66e59b3dd0590fd0cbb0c71"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_1048576_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "04d9dd6dcd83747f4f71f9097bd6bc4e64a4d1e3b416e00d21f33ff9a225ba21"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_1048576_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "f3265959be651cbf19664fdf2bd801f3724ac33bf5bb2e7a7502a0ad0fe5e6dd"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_1048576_4096_seed1.csv",
+      "rows": 2400,
+      "sha256": "6ca4a5ca6ba9baca69854479a3784789ca99dc00518f639d5154a72c0ddb521b"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_1048576_4096_seed2.csv",
+      "rows": 2400,
+      "sha256": "f3ee6586581b00ad56f8e2eb67bdc5ee2bb277b4b17bcaa100b7dd648f1e9463"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_1048576_8192_seed1.csv",
+      "rows": 2400,
+      "sha256": "ef4624228f135b33c3cb22393adc85e71045c47edc0b42b5f92e2b6d433b6dce"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_1048576_8192_seed2.csv",
+      "rows": 2400,
+      "sha256": "a499413bf184b496b225cb5092627abc66ec7deb35610328784fec49a4a9dc4c"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_262144_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "f4695e17154e6d76d93dad34bea92a0a5a67ff313f6ff46c24f1efc01a87e649"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_262144_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "44eabaf7057d2af140c8fe2afa318666b88bc58d2bc2726f3549da1c53ae408e"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_4194304_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "063885d197b656e34d264a97bcc37550fb93e740467fc4f5ae50c77a55ecbde0"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_rotating_dynamic_4194304_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "374f587409720263c730a14a8d2d16d6719240aeb44f9ce69ff44fdb2b6a0eb8"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_1048576_12288_seed1.csv",
+      "rows": 2400,
+      "sha256": "da61c8475784cb41694e640edd17fc4ae8d62213711d2e23dd78e1ab78362a1b"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_1048576_12288_seed2.csv",
+      "rows": 2400,
+      "sha256": "98c517af2b512ba86f6f0411afac4f53838f7c5407d4d58b335ab87c2d5e2705"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_1048576_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "05a902b8e0b63969ece2f24d0b291b7f32dda6197470095906295faa8d2e8679"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_1048576_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "6a1b7026d7894b1ff4cb2df613039992b6c4e68584a6e4594444bc480c19b7be"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_1048576_4096_seed1.csv",
+      "rows": 2400,
+      "sha256": "85d489f4fc8cd5560aa98da58fe58b7f7a53b94b5aac3d39621aa43d6f216c84"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_1048576_4096_seed2.csv",
+      "rows": 2400,
+      "sha256": "cbdd321b35cd8b131394cf35287cb4fdb97d29c98cbf4c751a43391b35abd08a"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_1048576_8192_seed1.csv",
+      "rows": 2400,
+      "sha256": "8d660bca13f3ba837cbd6db997484d81dfbcbe57ccdd9efc66bebea1cf70eb02"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_1048576_8192_seed2.csv",
+      "rows": 2400,
+      "sha256": "d2279a8151f591f1f895d83b97975a2fae0ac65c06b27449eb908a812a20c6d2"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_262144_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "c6748431b9f3eac65f92627dfe9b17612a33351c3fc52d763975a41858b88697"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_262144_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "5b8995ea7d25ac8013637261a1016b655ace5a77dea1e908077756f896524919"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_4194304_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "aa456dd0c7c9cc80bdfe7df3720f367fa7f005bac1ed725cef48348a26b9d46c"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_scheduled_dynamic_4194304_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "d44a90da3f3baa466b2b5116a604f712ef7ff6756a3649475905463eab60e041"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_1048576_12288_seed1.csv",
+      "rows": 2400,
+      "sha256": "20e4fcf5cbc8972a3436369247272f1d1fafdaeb3ce0c44a589e91dfc2a3f2ed"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_1048576_12288_seed2.csv",
+      "rows": 2400,
+      "sha256": "4fd94ccd1f5b6303196bc62fbaf066a0c87ea10025c8dbee72a8412a3b22783f"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_1048576_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "19243b0a7f33172bad56024d75789f0793c01e62e7d8427dfcba197cd8944475"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_1048576_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "76a7045982a2106bb56da9837fc00a0e3e79cc132b329d3380cc2a8c831bc295"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_1048576_4096_seed1.csv",
+      "rows": 2400,
+      "sha256": "6c0563244c8dd730d11ff972252052a1461e3b583eed9f1aacddcca3b0fc2cf5"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_1048576_4096_seed2.csv",
+      "rows": 2400,
+      "sha256": "ea8c1f666345bb45d82f166474f06bc216b562253270867ea57528a4dc881762"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_1048576_8192_seed1.csv",
+      "rows": 2400,
+      "sha256": "da0ec68f31bcfb55393117c9ffc32ac1ae8178a5071a38742251dbf6a9c95df0"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_1048576_8192_seed2.csv",
+      "rows": 2400,
+      "sha256": "20984f92957ba3c3195d5b20980fafc2090df2e54b86efa413fd7103821a3eae"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_262144_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "c90d92a23f55769c57fc1ff3dff77c9f5943960b5a13e5d98065ece7db97c384"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_262144_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "cc202953b8bdc4e976e7e1ae57cd745b436b8313031ab4176d1a3c04711895eb"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_4194304_256_seed1.csv",
+      "rows": 2400,
+      "sha256": "092ac6c638bde8c56fbcf00600b45caf2219f005d3f2a4776b9f15d82caf9967"
+    },
+    {
+      "group": "raw_gpu_repeats",
+      "path": "experiments/results/raw/gpu_repeats_uniform_4194304_256_seed2.csv",
+      "rows": 2400,
+      "sha256": "2d06e7b18f25e8490b0980be7a1555e5b487aa13666adfafbde826e19aeb2827"
+    },
+    {
+      "group": "raw_host_overhead",
+      "path": "experiments/results/raw/colab_host_overhead.csv",
+      "rows": 40,
+      "sha256": "d0850f453ffe2670a5c1c4c9d54221c9a59213dc40f3b42545556cd54287a8b9"
+    },
+    {
+      "group": "processed_replay",
+      "path": "experiments/results/processed/replay_main_results.csv",
+      "rows": 132,
+      "sha256": "14ff4fd8c66b41fadd16903b24b78d4e54acedfb2d92a428f2ce13c5d15449a2"
+    },
+    {
+      "group": "processed_replay",
+      "path": "experiments/results/processed/replay_ablations.csv",
+      "rows": 36,
+      "sha256": "5a1e4822394ed402ec6f54c2488aa5b136e036bf67e8ab95f612c1b09faf5a3c"
+    },
+    {
+      "group": "processed_replay",
+      "path": "experiments/results/processed/replay_sensitivity.csv",
+      "rows": 42,
+      "sha256": "8d0bc396e7a76deb75a284e0cd10bfb36b87a94ab2957b33c41a695a6b8bc253"
+    },
+    {
+      "group": "processed_replay",
+      "path": "experiments/results/processed/replay_seed1_tuning_params.csv",
+      "rows": 3,
+      "sha256": "7462ff12b26da5264efdff5d5209d365d8825d32d4efdd6c5d995a38f7639f7c"
+    },
+    {
+      "group": "f3_ablation_config",
+      "path": "experiments/results/f3_ablation_seed2/ablation_configuration.json",
+      "rows": 1,
+      "sha256": "ad7faf52928d82fe62d3f392ac705e16fca4778ea68de5802b3e664b05411f47"
+    },
+    {
+      "group": "f3_validation_report",
+      "path": "experiments/results/f3_ablation_seed2/F3_FINAL_VALIDATION_REPORT.md",
+      "rows": 24,
+      "sha256": "18cdc26551af49b456fd2f4efb85f19745f5568c711e2b0ed793503db0eb6741"
+    },
+    {
+      "group": "f3_ablation",
+      "path": "experiments/results/f3_ablation_seed2/ablation_seed2.csv",
+      "rows": 570,
+      "sha256": "f5a0cd26e08d9037249726bc4010d546f3e9e720e649cdbbc9e6845326c068a7"
+    },
+    {
+      "group": "f3_ablation",
+      "path": "experiments/results/f3_ablation_seed2/ablation_summary.csv",
+      "rows": 24,
+      "sha256": "d3eaf9015dcf6fbca63e018619d41400c4fce4b09c53b15a8e976fa11990a7e9"
+    },
+    {
+      "group": "f3_ablation",
+      "path": "experiments/results/f3_ablation_seed2/ablation_hooks_split.csv",
+      "rows": 24,
+      "sha256": "3165c5e3c540ca252fa3190df7911f091900aa5d6ca6391b6fc79ddbf1a7d72c"
+    },
+    {
+      "group": "f3_ablation",
+      "path": "experiments/results/f3_ablation_seed2/f3_ci_comparisons.csv",
+      "rows": 36,
+      "sha256": "2ffad683d1b98eee2cdb9c45598bb1f2c11682f39b384c895f2eb846c783bd88"
+    },
+    {
+      "group": "f3_ablation",
+      "path": "experiments/results/f3_ablation_seed2/exploratory_frozen_seed1_linucb.csv",
+      "rows": 6,
+      "sha256": "eb204fd294f36e6fcc3ee4c19907ed67271785d5f3385525353158b623978b4f"
+    },
+    {
+      "group": "processed_phase2_validation",
+      "path": "experiments/results/processed/dataset_validation.csv",
+      "rows": 4,
+      "sha256": "3c5dafe76489498f8ae3a95af86c177f4f3027abe97814fd5a59f9a73d5235e6"
+    },
+    {
+      "group": "processed_phase2_validation",
+      "path": "experiments/results/processed/chunk_validation.csv",
+      "rows": 40,
+      "sha256": "1d6a76e378c597cc978b1d30ece9bab0d2c0950e13ebf4ac646342fc6d61d12c"
+    },
+    {
+      "group": "phase2_datasets",
+      "path": "datasets/uniform/uniform.csv",
+      "rows": 100000,
+      "sha256": "2c0adeb43b0e96a428e7b92087cb74d6cd855e9f4f97031174c41a0a39a10d46"
+    },
+    {
+      "group": "phase2_datasets",
+      "path": "datasets/moderate_skew/moderate_skew.csv",
+      "rows": 100000,
+      "sha256": "1631916d43a9c69a5fa29a343deb9d39f8846166e416403deccb689c50032f1a"
+    },
+    {
+      "group": "phase2_datasets",
+      "path": "datasets/extreme_skew/extreme_skew.csv",
+      "rows": 100000,
+      "sha256": "b7a19de963223aa7af8e030943fb9afadff1b63a45084e0f2fee454b61314821"
+    },
+    {
+      "group": "phase2_datasets",
+      "path": "datasets/dynamic_skew/dynamic_skew.csv",
+      "rows": 100000,
+      "sha256": "9a1cdf91184e19dec28a86335585e8eb7a34b07e1cbae4617ad78ee440ad4d09"
+    }
+  ],
+  "subtitle": "Runtime Feedback-Driven Adaptive Parallel Aggregation under Dynamic Data Skew",
+  "total_source_files": 138,
+  "validated_counts": {
+    "f3_ablation_seed2_rows": 570,
+    "f3_hooks_split_rows": 24,
+    "f3_summary_rows": 24,
+    "host_overhead_rows": 40,
+    "phase2_chunk_validation_rows": 40,
+    "phase2_dataset_validation_rows": 4,
+    "raw_repeat_files": 60,
+    "raw_repeat_rows": 144000,
+    "raw_timing_files": 60,
+    "raw_timing_rows": 7200,
+    "replay_ablations_rows": 36,
+    "replay_main_results_rows": 132,
+    "replay_sensitivity_rows": 42,
+    "seed1_tuning_params_rows": 3
+  }
+}

@@ -1,0 +1,26 @@
+Validation PASS: {'tuned_settings': ['bins_256_at_2p20', 'bins_12288_at_2p20', 'pooled_all_bins_at_2p20'], 'overhead_medians': {'feat_extract_ms_colab': 0.5136350000611856, 'select_ms_colab': 0.17591499999980442, 'update_ms_colab': 0.06010899983266427, 'total_decision_ms_colab': 0.7488149999517191}, 'seed2_rows_validated': 3600, 'all_histograms_correct': True}
+[bins_256_at_2p20 | kernel_only | full_driftaware] cum=14.366 ms | regret_bf=+5.504 ms | acc=69.47% | switches=27.5
+[bins_256_at_2p20 | kernel_only | no_jsd] cum=14.545 ms | regret_bf=+5.683 ms | acc=65.12% | switches=24.4
+[bins_256_at_2p20 | kernel_only | no_linucb] cum=8.863 ms | regret_bf=+0.000 ms | acc=100.00% | switches=0.0
+[bins_256_at_2p20 | kernel_only | no_runtime_feedback] cum=56.656 ms | regret_bf=+47.794 ms | acc=33.33% | switches=0.0
+[bins_256_at_2p20 | e2e_with_colab_cpu | full_driftaware] cum=363.930 ms | regret_bf=+155.370 ms | acc=54.33% | switches=28.3
+[bins_256_at_2p20 | e2e_with_colab_cpu | no_jsd] cum=363.999 ms | regret_bf=+155.440 ms | acc=53.02% | switches=23.1
+[bins_256_at_2p20 | e2e_with_colab_cpu | no_linucb] cum=311.287 ms | regret_bf=+102.727 ms | acc=100.00% | switches=0.0
+[bins_256_at_2p20 | e2e_with_colab_cpu | no_runtime_feedback] cum=394.468 ms | regret_bf=+185.908 ms | acc=33.33% | switches=0.0
+[bins_12288_at_2p20 | kernel_only | full_driftaware] cum=41.100 ms | regret_bf=+3.190 ms | acc=62.13% | switches=54.3
+[bins_12288_at_2p20 | kernel_only | no_jsd] cum=43.164 ms | regret_bf=+5.255 ms | acc=59.02% | switches=31.4
+[bins_12288_at_2p20 | kernel_only | no_linucb] cum=34.175 ms | regret_bf=-3.734 ms | acc=97.90% | switches=3.0
+[bins_12288_at_2p20 | kernel_only | no_runtime_feedback] cum=58.141 ms | regret_bf=+20.232 ms | acc=33.33% | switches=0.0
+[bins_12288_at_2p20 | e2e_with_colab_cpu | full_driftaware] cum=393.930 ms | regret_bf=+152.565 ms | acc=61.87% | switches=45.7
+[bins_12288_at_2p20 | e2e_with_colab_cpu | no_jsd] cum=396.047 ms | regret_bf=+154.683 ms | acc=59.02% | switches=27.4
+[bins_12288_at_2p20 | e2e_with_colab_cpu | no_linucb] cum=340.529 ms | regret_bf=+99.164 ms | acc=97.90% | switches=3.0
+[bins_12288_at_2p20 | e2e_with_colab_cpu | no_runtime_feedback] cum=399.660 ms | regret_bf=+158.296 ms | acc=33.33% | switches=0.0
+[pooled_all_bins_at_2p20 | kernel_only | full_driftaware] cum=86.264 ms | regret_bf=+9.285 ms | acc=78.06% | switches=201.5
+[pooled_all_bins_at_2p20 | kernel_only | no_jsd] cum=85.588 ms | regret_bf=+8.608 ms | acc=72.16% | switches=64.1
+[pooled_all_bins_at_2p20 | kernel_only | no_linucb] cum=73.294 ms | regret_bf=-3.685 ms | acc=99.45% | switches=4.0
+[pooled_all_bins_at_2p20 | kernel_only | no_runtime_feedback] cum=204.856 ms | regret_bf=+127.876 ms | acc=33.33% | switches=0.0
+[pooled_all_bins_at_2p20 | e2e_with_colab_cpu | full_driftaware] cum=1491.727 ms | regret_bf=+608.272 ms | acc=66.30% | switches=231.6
+[pooled_all_bins_at_2p20 | e2e_with_colab_cpu | no_jsd] cum=1493.169 ms | regret_bf=+609.714 ms | acc=58.50% | switches=61.5
+[pooled_all_bins_at_2p20 | e2e_with_colab_cpu | no_linucb] cum=1290.850 ms | regret_bf=+407.394 ms | acc=99.45% | switches=4.0
+[pooled_all_bins_at_2p20 | e2e_with_colab_cpu | no_runtime_feedback] cum=1563.793 ms | regret_bf=+680.337 ms | acc=33.33% | switches=0.0
+Plots saved: ['experiments\\results\\f3_ablation_seed2\\plots\\01_f3_cum_time_comparison.png', 'experiments\\results\\f3_ablation_seed2\\plots\\02_f3_regret_vs_best_fixed.png', 'experiments\\results\\f3_ablation_seed2\\plots\\03_f3_accuracy_and_switches.png']

@@ -1,0 +1,4 @@
+setting,tuned_on_seed,evaluated_on_seed,jsd_threshold,jsd_thresholds_by_bins,sample_once_k,rule_bins_cutoff,rule_coll_cutoff,rule_high_bins_low_coll_arm,rule_default_arm,linucb_alpha,alpha_boost_factor,alpha_boost_chunks,decay_gamma,decay_cooldown_chunks,sched_delays_by_construction,sched_false_positives
+bins_256_at_2p20,1,2,0.0988585591587561,{256: 0.0988585591587561},3,256,0.003958623856306076,1,1,0.5,1.5,5,0.5,15,"[0, 0, 0]",0
+bins_12288_at_2p20,1,2,0.4229690051143478,{12288: 0.4229690051143478},3,12288,0.0008303442597389249,0,1,0.5,1.5,5,0.5,15,"[0, 0, 0]",0
+pooled_all_bins_at_2p20,1,2,0.26410289253655245,"{256: 0.0988585591587561, 4096: 0.22985921434313306, 8192: 0.34107519216952664, 12288: 0.4229690051143478}",3,256,0.00017326027154922506,0,1,0.5,1.5,5,0.7,15,"[0, 0, 0]",0

@@ -228,6 +228,10 @@ __marimo__/
 .ipynb_checkpoints/
 .venv/
 
+# Frontend dependencies & build cache
+node_modules/
+*.tsbuildinfo
+
 # Phase 2+ datasets: ignore full regenerable CSVs, keep tiny sample and raw Colab timings
 datasets/*.csv
 datasets/*/*.csv
