@@ -1,0 +1,15 @@
+setting,controller,tier_bucket,chunk_observations,total_ms_mean,total_ms_median,total_ms_p95,feat_ms_median,drift_ms_median,select_ms_median,update_ms_median,provenance
+bins_256_at_2p20,hybrid_det_off,ALL,5850,0.000766957264957265,0.0007,0.0012,0.0,0.0,0.0007,0.0,local_windows_cpu_host_steady_state
+bins_256_at_2p20,hybrid_det_off,TIER_0,5850,0.000766957264957265,0.0007,0.0012,0.0,0.0,0.0007,0.0,local_windows_cpu_host_steady_state
+bins_256_at_2p20,hybrid_det_on,ALL,5850,0.0016796239316239317,0.001,0.0019,0.0,0.0,0.001,0.0,local_windows_cpu_host_steady_state
+bins_256_at_2p20,hybrid_det_on,TIER_0,5850,0.0016796239316239317,0.001,0.0019,0.0,0.0,0.001,0.0,local_windows_cpu_host_steady_state
+bins_12288_at_2p20,hybrid_det_off,ALL,5850,0.5316472991452992,0.3781,0.9121850000000001,0.3775,0.0,0.0006,0.0,local_windows_cpu_host_steady_state
+bins_12288_at_2p20,hybrid_det_off,TIER_2,5850,0.5316472991452992,0.3781,0.9121850000000001,0.3775,0.0,0.0006,0.0,local_windows_cpu_host_steady_state
+bins_12288_at_2p20,hybrid_det_on,ALL,5850,0.6018236752136752,0.46319999999999995,1.1438900000000027,0.42414999999999997,0.0363,0.0006,0.0,local_windows_cpu_host_steady_state
+bins_12288_at_2p20,hybrid_det_on,TIER_2,5850,0.6018236752136752,0.46319999999999995,1.1438900000000027,0.42414999999999997,0.0363,0.0006,0.0,local_windows_cpu_host_steady_state
+pooled_all_bins_at_2p20,hybrid_det_off,ALL,23400,0.10395332051282052,0.0007999999999999999,0.42990999999999985,0.0,0.0,0.0006,0.0,local_windows_cpu_host_steady_state
+pooled_all_bins_at_2p20,hybrid_det_off,TIER_0,17550,0.0008664843304843305,0.0006,0.0015,0.0,0.0,0.0006,0.0,local_windows_cpu_host_steady_state
+pooled_all_bins_at_2p20,hybrid_det_off,TIER_2,5850,0.4132138290598291,0.33055,0.67901,0.32999999999999996,0.0,0.0006,0.0,local_windows_cpu_host_steady_state
+pooled_all_bins_at_2p20,hybrid_det_on,ALL,23400,0.12560197863247863,0.0012,0.5065049999999999,0.0,0.0,0.0009,0.0,local_windows_cpu_host_steady_state
+pooled_all_bins_at_2p20,hybrid_det_on,TIER_0,17550,0.0012754985754985754,0.001,0.002,0.0,0.0,0.001,0.0,local_windows_cpu_host_steady_state
+pooled_all_bins_at_2p20,hybrid_det_on,TIER_2,5850,0.4985814188034188,0.4234,0.8245700000000002,0.3861,0.0339,0.0005,0.0,local_windows_cpu_host_steady_state

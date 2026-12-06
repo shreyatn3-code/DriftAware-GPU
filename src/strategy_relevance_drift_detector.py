@@ -32,7 +32,7 @@ import sys
 from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Deque, Dict, Optional, Tuple, Union
+from typing import Any, Deque, Dict, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
@@ -318,6 +318,129 @@ class StrategyRelevanceDriftResult:
     zone_after: Optional[str]
     latency_observation: Optional[LatencyAnomalyObservation]
     step_index: int
+
+
+def _exact_median_sorted(sorted_vals: list[float]) -> float:
+    """Exact deterministic median for a pre-sorted non-empty list of floats."""
+    n = len(sorted_vals)
+    mid = n >> 1
+    if n & 1:
+        return float(sorted_vals[mid])
+    return 0.5 * (float(sorted_vals[mid - 1]) + float(sorted_vals[mid]))
+
+
+def compute_rolling_median_mad(values: Sequence[float]) -> Tuple[float, float]:
+    """Compute exact median and raw MAD over a small bounded window without NumPy overhead."""
+    if not values:
+        raise ValueError("values cannot be empty.")
+    s_vals = sorted(float(v) for v in values)
+    for v in s_vals:
+        if not math.isfinite(v):
+            raise ValueError(f"values must be finite, got {v}.")
+    med = _exact_median_sorted(s_vals)
+    mad_raw = _exact_median_sorted(sorted(abs(v - med) for v in s_vals))
+    return med, mad_raw
+
+
+def validate_contention_signature(
+    signature: ContentionSignature,
+    num_bins: Optional[int] = None,
+    log_eps: float = 1e-12,
+) -> Tuple[ContentionSignature, bool]:
+    """Validate an externally supplied ``ContentionSignature`` in O(1) without scanning bins.
+
+    Returns ``(validated_signature, is_valid_non_zero)``. Zero signatures return
+    ``(signature, False)`` safely; non-finite, out-of-range, or mathematically
+    inconsistent signatures raise ``ValueError``.
+    """
+    if not isinstance(signature, ContentionSignature):
+        raise ValueError(
+            f"Expected ContentionSignature, got {type(signature).__name__}."
+        )
+    coll = signature.collision_prob
+    log_coll = signature.log10_collision_prob
+    ent = signature.normalized_entropy
+    mshare = signature.max_bin_share
+
+    for name, val in (
+        ("collision_prob", coll),
+        ("log10_collision_prob", log_coll),
+        ("normalized_entropy", ent),
+        ("max_bin_share", mshare),
+    ):
+        if isinstance(val, bool) or not isinstance(val, (int, float, np.integer, np.floating)):
+            raise ValueError(f"{name} must be numeric, got {type(val).__name__}.")
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{name} must be finite, got {val}.")
+
+    coll_f = float(coll)
+    log_coll_f = float(log_coll)
+    ent_f = float(ent)
+    mshare_f = float(mshare)
+
+    if coll_f == 0.0 and ent_f == 0.0 and mshare_f == 0.0:
+        expected_zero_log = math.log10(log_eps)
+        if abs(log_coll_f - expected_zero_log) > 1e-6:
+            raise ValueError(
+                f"Zero ContentionSignature has inconsistent log10_collision_prob={log_coll_f}."
+            )
+        return signature, False
+
+    if not (0.0 < coll_f <= 1.0 + 1e-12):
+        raise ValueError(f"collision_prob out of valid range (0, 1]: {coll_f}.")
+    if not (0.0 <= ent_f <= 1.0 + 1e-12):
+        raise ValueError(f"normalized_entropy out of valid range [0, 1]: {ent_f}.")
+    if not (0.0 < mshare_f <= 1.0 + 1e-12):
+        raise ValueError(f"max_bin_share out of valid range (0, 1]: {mshare_f}.")
+
+    # Single-bin vs multi-bin boundary & tight collision bounds for a probability simplex:
+    #   m^2 <= sum(p^2) <= m^2 + (1 - m) * min(m, 1 - m) <= m
+    rem_mass = max(0.0, 1.0 - min(1.0, mshare_f))
+    upper_coll = mshare_f * mshare_f + rem_mass * min(mshare_f, rem_mass)
+    if (mshare_f * mshare_f) > coll_f + 1e-9 or coll_f > upper_coll + 1e-9:
+        raise ValueError(
+            f"Inconsistent contention bounds: max_bin_share={mshare_f}, collision_prob={coll_f}."
+        )
+    if mshare_f < 1.0 - 1e-9 and ent_f <= 0.0:
+        raise ValueError(
+            f"normalized_entropy cannot be 0.0 when max_bin_share={mshare_f} < 1.0."
+        )
+    if (mshare_f >= 1.0 - 1e-9 or coll_f >= 1.0 - 1e-9) and ent_f > 1e-6:
+        raise ValueError(
+            f"normalized_entropy must be ~0.0 for single-bin concentration, got {ent_f}."
+        )
+
+    # Known num_bins simplex, Rényi-2 lower bound (-log2(coll) <= H), and concave H_max(m, B).
+    if num_bins is not None:
+        if isinstance(num_bins, bool) or int(num_bins) < 2:
+            raise ValueError(f"num_bins must be >= 2, got {num_bins}.")
+        inv_b = 1.0 / float(num_bins)
+        if coll_f < inv_b - 1e-9 or mshare_f < inv_b - 1e-9:
+            raise ValueError(
+                f"Contention metrics ({coll_f}, {mshare_f}) cannot be below 1/num_bins ({inv_b})."
+            )
+        log2_b = math.log2(float(num_bins))
+        ent_bits = ent_f * log2_b
+        renyi2_bits = -math.log2(min(1.0, coll_f))
+        if ent_bits + 1e-7 < renyi2_bits:
+            raise ValueError(
+                f"normalized_entropy ({ent_f}) below Rényi-2 lower bound for collision_prob={coll_f}."
+            )
+        if 0.0 < mshare_f < 1.0 - 1e-12:
+            h_max_bits = -mshare_f * math.log2(mshare_f) - rem_mass * math.log2(
+                rem_mass / float(num_bins - 1)
+            )
+            if ent_bits > h_max_bits + 1e-7:
+                raise ValueError(
+                    f"normalized_entropy ({ent_f}) exceeds maximum possible for max_bin_share={mshare_f}."
+                )
+
+    expected_log = math.log10(max(min(1.0, coll_f), log_eps))
+    if abs(log_coll_f - expected_log) > 1e-6:
+        raise ValueError(
+            f"Inconsistent log10_collision_prob={log_coll_f} for collision_prob={coll_f}."
+        )
+    return ContentionSignature.from_metrics(coll_f, ent_f, mshare_f, log_eps=log_eps), True
 
 
 def compute_contention_signature_from_probs(
@@ -606,9 +729,7 @@ class StrategyRelevanceDriftDetector:
                 history_count=tracker.count,
             )
 
-        hist_arr = np.asarray(tracker.history, dtype=np.float64)
-        med = float(np.median(hist_arr))
-        mad_raw = float(np.median(np.abs(hist_arr - med)))
+        med, mad_raw = compute_rolling_median_mad(tracker.history)
         # Gaussian-consistency scale 1.4826 * MAD, floored against zero-variance collapse.
         robust_band = self.config.latency_kappa * (1.4826 * mad_raw)
         rel_floor = self.config.latency_min_relative_margin * tracker.ema_ms
@@ -655,33 +776,77 @@ class StrategyRelevanceDriftDetector:
             log_eps=self.config.log_eps,
         )
 
-    def update(
+    def update_from_signature(
         self,
-        values: np.ndarray,
-        is_probs: bool = False,
+        signature: ContentionSignature,
         arm_id: Optional[int] = None,
         observed_latency_ms: Optional[float] = None,
     ) -> StrategyRelevanceDriftResult:
-        """Analyze one chunk (and optional post-execution latency feedback) causally."""
+        """Convenience wrapper delegating an already-computed ``ContentionSignature`` to ``update``."""
+        return self.update(
+            values=None,
+            is_probs=True,
+            arm_id=arm_id,
+            observed_latency_ms=observed_latency_ms,
+            precomputed_signature=signature,
+        )
+
+    def update(
+        self,
+        values: Optional[np.ndarray] = None,
+        is_probs: bool = False,
+        arm_id: Optional[int] = None,
+        observed_latency_ms: Optional[float] = None,
+        precomputed_signature: Optional[ContentionSignature] = None,
+    ) -> StrategyRelevanceDriftResult:
+        """Analyze one chunk (or validated ``precomputed_signature``) and optional latency feedback."""
         state_before = self._state
         ref_before = self._ref_signature
 
-        # Validate & compute permutation-invariant contention signature FIRST so any
-        # malformed array/dtype/value fails atomically without mutating state.
-        step_rng: RngLike = (
-            np.random.SeedSequence([int(self.seed), self._step_idx])
-            if self.seed is not None
-            else self._unseeded_rng
-        )
-        curr_sig, is_valid = compute_contention_signature(
-            values,
-            num_bins=self.num_bins,
-            sample_size=self.config.sample_size,
-            rng_or_seed=step_rng,
-            is_probs=is_probs,
-            log_eps=self.config.log_eps,
+        if precomputed_signature is not None:
+            curr_sig, is_valid = validate_contention_signature(
+                precomputed_signature,
+                num_bins=self.num_bins,
+                log_eps=self.config.log_eps,
+            )
+        else:
+            if values is None:
+                raise ValueError("values cannot be None when precomputed_signature is not supplied.")
+            # Validate & compute permutation-invariant contention signature FIRST so any
+            # malformed array/dtype/value fails atomically without mutating state.
+            step_rng: RngLike = (
+                np.random.SeedSequence([int(self.seed), self._step_idx])
+                if self.seed is not None
+                else self._unseeded_rng
+            )
+            curr_sig, is_valid = compute_contention_signature(
+                values,
+                num_bins=self.num_bins,
+                sample_size=self.config.sample_size,
+                rng_or_seed=step_rng,
+                is_probs=is_probs,
+                log_eps=self.config.log_eps,
+            )
+
+        return self._evaluate_signature(
+            curr_sig=curr_sig,
+            is_valid=is_valid,
+            state_before=state_before,
+            ref_before=ref_before,
+            arm_id=arm_id,
+            observed_latency_ms=observed_latency_ms,
         )
 
+    def _evaluate_signature(
+        self,
+        *,
+        curr_sig: ContentionSignature,
+        is_valid: bool,
+        state_before: str,
+        ref_before: Optional[ContentionSignature],
+        arm_id: Optional[int],
+        observed_latency_ms: Optional[float],
+    ) -> StrategyRelevanceDriftResult:
         # Validate latency args upfront so malformed latency fails atomically
         # without updating contention state or consuming valid history.
         if self.config.enable_latency_anomaly or observed_latency_ms is not None:

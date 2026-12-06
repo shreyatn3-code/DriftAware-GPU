@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-06T20:26:25.150313+00:00",
+  "live_gpu_executed": false,
+  "nvidia_gpu_available": false,
+  "nvidia_smi_path": null,
+  "nvcc_path": null,
+  "measurement_scope": "trace_driven_replay_seed2_with_local_host_cpu_timing",
+  "replay_limitation": "Trace-driven replay excludes real CUDA strategy-switching overhead and H2D/D2H runtime interaction.",
+  "seed_calibration_provenance": {
+    "tuned_on_seed": 1,
+    "evaluated_on_seed": 2,
+    "hybrid_calibration": {
+      "bypass_bins_cutoff": 12288,
+      "bypass_default_arm": 1,
+      "rule_bins_cutoff": 12288,
+      "rule_coll_cutoff": 0.0008303442597389249,
+      "rule_high_bins_low_coll_arm": 0,
+      "rule_default_arm": 1,
+      "gray_zone_low": 0.00041517212986946246,
+      "gray_zone_high": 0.0016606885194778499
+    },
+    "colab_host_overhead_reference_ms": {
+      "feat_extract_ms_colab": 0.5136350000611856,
+      "select_ms_colab": 0.17591499999980442,
+      "update_ms_colab": 0.06010899983266427,
+      "total_decision_ms_colab": 0.7488149999517191
+    }
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count": 4,
+    "python_version": "3.14.4",
+    "numpy_version": "2.5.5",
+    "pandas_version": "3.1.1"
+  },
+  "output_files": [
+    "final_hybrid_validation_runs.csv",
+    "final_hybrid_validation_summary.csv",
+    "final_hybrid_validation_paired.csv",
+    "final_hybrid_validation_per_workload.csv",
+    "final_hybrid_validation_overhead.csv",
+    "final_hybrid_validation_metadata.json"
+  ]
+}

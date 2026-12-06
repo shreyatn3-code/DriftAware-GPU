@@ -1,0 +1,56 @@
+{
+  "phase": "8.5",
+  "timestamp_utc": "2026-12-06T19:40:30Z",
+  "hardware": {
+    "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "numpy_version": "2.5.5",
+    "pandas_version": "3.1.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "cpu_count": 4,
+    "nvidia_smi_path": null,
+    "nvcc_path": null,
+    "nvidia_gpu_available": false,
+    "gpu_devices": [],
+    "measurement_scope": "cpu_only_host_controller_overhead"
+  },
+  "configuration": {
+    "seeds": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "calibration_seed_excluded": 1,
+    "workloads": [
+      "uniform",
+      "moderate_skew",
+      "extreme_skew",
+      "scheduled_dynamic",
+      "rotating_dynamic"
+    ],
+    "chunk_elements": 1048576,
+    "chunks_per_stream": 16,
+    "gray_chunks_per_seed": 12,
+    "sample_size": 16384,
+    "warmup_reps": 1,
+    "measured_reps": 3,
+    "phase84_baselines_ms": {
+      "tier0_low_bins:detector_enabled": 0.0517,
+      "tier2_confident_high_bins:detector_enabled": 0.6941,
+      "tier3_gray_zone:detector_enabled": 1.2945,
+      "tier0_low_bins:detector_disabled": 0.0112,
+      "tier2_confident_high_bins:detector_disabled": 0.3573,
+      "tier3_gray_zone:detector_disabled": 1.368
+    }
+  },
+  "output_files": [
+    "phase8_5_metadata.json",
+    "phase8_5_isolated_components.csv",
+    "phase8_5_per_seed_details.csv",
+    "phase8_5_controller_summary.csv",
+    "phase8_5_paired_comparison.csv"
+  ]
+}

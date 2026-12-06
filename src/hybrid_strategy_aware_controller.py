@@ -33,14 +33,19 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.adaptive_controller import CONTEXT_DIM_6D, TunedSeed1Params
-from src.optimized_feature_extractor import (
+from src.phase8_7_sampling_histogram import (
     DEFAULT_SUBSAMPLE_SIZE,
+    extract_collision_and_histogram,
     extract_collision_prob_only,
     fast_extract_subsample_features,
     fast_jensen_shannon_divergence,
+    features_and_ent_from_histogram,
+    sample_collision_and_hist_fast,
+    sample_histogram_and_stats_fast,
 )
 from src.optimized_linucb import OptimizedDisjointLinUCB, RewardNormalizer
 from src.strategy_relevance_drift_detector import (
+    ContentionSignature,
     LatencyAnomalyObservation,
     Seed1ContentionCalibration,
     StrategyRelevanceDriftConfig,
@@ -49,6 +54,9 @@ from src.strategy_relevance_drift_detector import (
 )
 
 ALL_ARMS: Tuple[int, int, int] = (0, 1, 2)
+_P87_EXTRACT_COLL_ONLY = extract_collision_prob_only
+_P87_EXTRACT_COLL_HIST = extract_collision_and_histogram
+_P87_FAST_SUB = fast_extract_subsample_features
 
 
 @dataclass(frozen=True)
@@ -346,6 +354,12 @@ class HybridStrategyAwareController:
         self._prob_buf_b.fill(0.0)
         self._use_buf_a = True
         self._prev_probs: Optional[np.ndarray] = None
+        self._prev_hist: Optional[np.ndarray] = None
+        self._prev_ent_bits: float = 0.0
+        self._prev_sub_n: int = 0
+        self._unseeded_rng: Optional[np.random.Generator] = (
+            np.random.default_rng() if self.seed is None else None
+        )
 
         self._tier0_bypass_active: bool = bool(
             self.config.enable_tier0_bypass and self.num_bins < self.calibration.bypass_bins_cutoff
@@ -408,21 +422,21 @@ class HybridStrategyAwareController:
         self._arm2_masked = True
         self._arm2_unmask_hits = 0
 
-    def _step_seed(self) -> Optional[np.random.SeedSequence]:
+    def _step_seed(self) -> Union[np.random.SeedSequence, np.random.Generator, None]:
         if self.seed is None:
-            return None
+            return self._unseeded_rng
         return np.random.SeedSequence([self.seed, self._chunk_idx])
 
     @staticmethod
     def _validate_chunk(chunk: Any) -> np.ndarray:
         if chunk is None:
             raise ValueError("chunk cannot be None.")
-        arr = np.asarray(chunk)
+        arr = chunk if isinstance(chunk, np.ndarray) else np.asarray(chunk)
         if arr.ndim != 1:
             raise ValueError(f"Expected 1D chunk array, got shape {arr.shape}.")
         if arr.dtype == np.bool_:
             raise ValueError("Expected integer dtype for chunk, got bool.")
-        if arr.size > 0 and not np.issubdtype(arr.dtype, np.integer):
+        if arr.size > 0 and arr.dtype.kind not in ("i", "u"):
             raise ValueError(f"Expected integer dtype for chunk, got {arr.dtype}.")
         return arr
 
@@ -663,29 +677,6 @@ class HybridStrategyAwareController:
         self._chunk_idx += 1
         return dec
 
-    def _probs_from_summary(
-        self,
-        collision_prob: float,
-        max_bin_share: float,
-    ) -> np.ndarray:
-        """Build a deterministic valid surrogate probability vector from scalar trace records."""
-        out_buf = self._prob_buf_a if self._use_buf_a else self._prob_buf_b
-        out_buf.fill(0.0)
-        coll = min(1.0, max(1.0 / float(self.num_bins), float(collision_prob)))
-        mshare = min(1.0, max(1.0 / float(self.num_bins), float(max_bin_share)))
-        if mshare * mshare >= coll - 1e-12 or mshare >= 1.0 - 1e-12:
-            # Uniform over k = round(1 / coll) active bins
-            k = min(self.num_bins, max(1, int(round(1.0 / coll))))
-            out_buf[:k] = 1.0 / float(k)
-        else:
-            rem = 1.0 - mshare
-            denom = max(1e-12, coll - mshare * mshare)
-            k_tail = min(self.num_bins - 1, max(1, int(round((rem * rem) / denom))))
-            out_buf[0] = mshare
-            out_buf[1 : 1 + k_tail] = rem / float(k_tail)
-            out_buf /= float(out_buf.sum())
-        return out_buf
-
     def select_for_chunk(self, chunk: np.ndarray) -> HybridDecisionResult:
         """Select a CUDA aggregation arm for ``chunk`` strictly causally."""
         arr = self._validate_chunk(chunk)
@@ -745,8 +736,60 @@ class HybridStrategyAwareController:
 
         step_seed = self._step_seed()
 
-        # Phase 8.1 exact path when drift detector is disabled
+        # Phase 8.1 / 8.7 path when drift detector is disabled:
+        # Fused single-pass sampling + C-checked bincount, reused lazily in Tier 3.
         if self.drift_detector is None:
+            if extract_collision_prob_only is _P87_EXTRACT_COLL_ONLY:
+                tf0 = time.perf_counter_ns()
+                if extract_collision_and_histogram is _P87_EXTRACT_COLL_HIST:
+                    coll, hist, sub_n = sample_collision_and_hist_fast(
+                        arr,
+                        num_bins=self.num_bins,
+                        sample_size=cfg.sample_size,
+                        rng_or_seed=step_seed,
+                    )
+                else:
+                    coll, hist, sub_n = extract_collision_and_histogram(
+                        arr,
+                        num_bins=self.num_bins,
+                        sample_size=cfg.sample_size,
+                        rng_or_seed=step_seed,
+                    )
+                feat_ms = float(time.perf_counter_ns() - tf0) * 1e-6
+                self.subsample_extract_count += 1
+
+                def _extract_full_from_hist() -> Tuple[float, Dict[str, float]]:
+                    tf1 = time.perf_counter_ns()
+                    feats, curr_ent_bits = features_and_ent_from_histogram(
+                        hist,
+                        sub_n,
+                        num_bins=self.num_bins,
+                        collision_prob=coll,
+                        inv_log2_bins=self._inv_log2_bins,
+                        include_freq_variance=False,
+                    )
+                    if sub_n > 0:
+                        if self._prev_hist is not None and self._prev_sub_n > 0:
+                            feats["jsd_prev"] = fast_jensen_shannon_divergence(
+                                self._prev_hist,
+                                hist,
+                                is_counts=True,
+                                h_p_bits=self._prev_ent_bits,
+                                h_q_bits=curr_ent_bits,
+                                total_p=self._prev_sub_n,
+                                total_q=sub_n,
+                            )
+                        self._prev_hist = hist
+                        self._prev_ent_bits = curr_ent_bits
+                        self._prev_sub_n = sub_n
+                    return float(time.perf_counter_ns() - tf1) * 1e-6, feats
+
+                return self._route_non_tier0(
+                    coll=coll,
+                    feat_ms=feat_ms,
+                    get_full_feats_fn=_extract_full_from_hist,
+                )
+
             tf0 = time.perf_counter_ns()
             coll = extract_collision_prob_only(
                 arr,
@@ -782,28 +825,51 @@ class HybridStrategyAwareController:
                 get_full_feats_fn=_extract_full,
             )
 
-        # Phase 8.3 integrated single-pass shared feature extraction + drift check:
-        # Extracts subsample probabilities and contention stats ONCE; reuses the exact
-        # same probability vector for StrategyRelevanceDriftDetector (is_probs=True)
-        # and lazily computes only jsd_prev from probs if Tier 3 LinUCB is entered.
+        # Phase 8.3 / 8.7 integrated single-pass fused sampling + histogram + stats + drift check:
         tf0 = time.perf_counter_ns()
-        out_buf = self._prob_buf_a if self._use_buf_a else self._prob_buf_b
-        feats, probs = fast_extract_subsample_features(
-            arr,
-            num_bins=self.num_bins,
-            sample_size=cfg.sample_size,
-            rng_or_seed=step_seed,
-            prev_probs=None,
-            include_freq_variance=False,
-            inv_log2_bins=self._inv_log2_bins,
-            probs_out=out_buf,
-        )
+        if fast_extract_subsample_features is _P87_FAST_SUB:
+            coll, norm_ent, mshare, curr_ent_bits, hist, curr_sub_n = sample_histogram_and_stats_fast(
+                arr,
+                num_bins=self.num_bins,
+                sample_size=cfg.sample_size,
+                rng_or_seed=step_seed,
+                inv_log2_bins=self._inv_log2_bins,
+            )
+            feats_dict: Optional[Dict[str, float]] = None
+        else:
+            feats_dict, hist = fast_extract_subsample_features(
+                arr,
+                num_bins=self.num_bins,
+                sample_size=cfg.sample_size,
+                rng_or_seed=step_seed,
+                prev_probs=None,
+                include_freq_variance=False,
+                inv_log2_bins=self._inv_log2_bins,
+                probs_out=None,
+                return_probs=False,
+            )
+            coll = float(feats_dict["collision_prob"])
+            norm_ent = float(feats_dict["normalized_entropy"])
+            mshare = float(feats_dict["max_bin_share"])
+            curr_sub_n = min(arr.size, cfg.sample_size) if cfg.sample_size is not None else arr.size
+            curr_ent_bits = norm_ent * self._log2_bins
         feat_ms = float(time.perf_counter_ns() - tf0) * 1e-6
         self.subsample_extract_count += 1
-        coll = float(feats["collision_prob"])
 
         td0 = time.perf_counter_ns()
-        drift_res = self.drift_detector.update(probs, is_probs=True, arm_id=None, observed_latency_ms=None)
+        sig = ContentionSignature.from_metrics(
+            collision_prob=coll,
+            normalized_entropy=norm_ent,
+            max_bin_share=mshare,
+            log_eps=self.drift_detector.config.log_eps,
+        )
+        drift_res = self.drift_detector.update(
+            None,
+            is_probs=True,
+            arm_id=None,
+            observed_latency_ms=None,
+            precomputed_signature=sig,
+        )
         drift_check_ms = float(time.perf_counter_ns() - td0) * 1e-6
         self.drift_check_count += 1
 
@@ -811,13 +877,30 @@ class HybridStrategyAwareController:
 
         def _reuse_features_for_tier3() -> Tuple[float, Dict[str, float]]:
             tf1 = time.perf_counter_ns()
-            if self._prev_probs is not None and float(self._prev_probs.sum()) > 0.0:
-                feats["jsd_prev"] = fast_jensen_shannon_divergence(
-                    self._prev_probs, probs, already_normalized=True
+            jsd_val = (
+                fast_jensen_shannon_divergence(
+                    self._prev_hist,
+                    hist,
+                    is_counts=True,
+                    h_p_bits=self._prev_ent_bits,
+                    h_q_bits=curr_ent_bits,
+                    total_p=self._prev_sub_n,
+                    total_q=curr_sub_n,
                 )
+                if (self._prev_hist is not None and self._prev_sub_n > 0)
+                else 0.0
+            )
+            if feats_dict is None:
+                out_feats = {
+                    "collision_prob": coll,
+                    "normalized_entropy": norm_ent,
+                    "max_bin_share": mshare,
+                    "jsd_prev": jsd_val,
+                }
             else:
-                feats["jsd_prev"] = 0.0
-            return float(time.perf_counter_ns() - tf1) * 1e-6, feats
+                feats_dict["jsd_prev"] = jsd_val
+                out_feats = feats_dict
+            return float(time.perf_counter_ns() - tf1) * 1e-6, out_feats
 
         dec = self._route_non_tier0(
             coll=coll,
@@ -827,9 +910,10 @@ class HybridStrategyAwareController:
             drift_check_ms=drift_check_ms,
             pending_lat_anom=pending_lat,
         )
-        if float(probs.sum()) > 0.0:
-            self._prev_probs = probs
-            self._use_buf_a = not self._use_buf_a
+        if curr_sub_n > 0:
+            self._prev_hist = hist
+            self._prev_ent_bits = curr_ent_bits
+            self._prev_sub_n = curr_sub_n
         return dec
 
     def select_from_precomputed_features(self, rec: Dict[str, Any]) -> HybridDecisionResult:
@@ -847,17 +931,28 @@ class HybridStrategyAwareController:
         pending_lat = self._consume_pending_latency_anomaly()
         if self.drift_detector is not None:
             td0 = time.perf_counter_ns()
-            if "probs" in rec and rec["probs"] is not None:
-                p_vec = np.asarray(rec["probs"], dtype=np.float64)
+            has_scalar_entropy = ("norm_entropy" in rec) or ("normalized_entropy" in rec)
+            if has_scalar_entropy or "probs" not in rec or rec["probs"] is None:
+                sig = ContentionSignature.from_metrics(
+                    collision_prob=coll,
+                    normalized_entropy=norm_ent,
+                    max_bin_share=mshare,
+                    log_eps=self.drift_detector.config.log_eps,
+                )
+                drift_res = self.drift_detector.update(
+                    None,
+                    is_probs=True,
+                    arm_id=None,
+                    observed_latency_ms=None,
+                    precomputed_signature=sig,
+                )
             else:
-                p_vec = self._probs_from_summary(coll, mshare)
-            drift_res = self.drift_detector.update(
-                p_vec, is_probs=True, arm_id=None, observed_latency_ms=None
-            )
+                p_vec = np.asarray(rec["probs"], dtype=np.float64)
+                drift_res = self.drift_detector.update(
+                    p_vec, is_probs=True, arm_id=None, observed_latency_ms=None
+                )
             drift_check_ms = float(time.perf_counter_ns() - td0) * 1e-6
             self.drift_check_count += 1
-            if "probs" not in rec or rec["probs"] is None:
-                self._use_buf_a = not self._use_buf_a
 
         def _from_rec() -> Tuple[float, Dict[str, float]]:
             return 0.0, {
